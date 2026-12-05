@@ -1,0 +1,22 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Ejecutar Minimarket (Tomcat)",
+      "type": "shell",
+      "command": "./mvnw package cargo:run",
+      "windows": { "command": ".\\mvnw.cmd package cargo:run" },
+      "isBackground": true,
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "dedicated" }
+    },
+    {
+      "label": "Compilar Minimarket",
+      "type": "shell",
+      "command": "./mvnw clean package",
+      "windows": { "command": ".\\mvnw.cmd clean package" },
+      "problemMatcher": []
+    }
+  ]
+}

@@ -1,0 +1,626 @@
+/* =========================================================
+   Minimarket - estilos compartidos (visual + responsive)
+   Se mantienen todos los nombres de clase existentes.
+   ========================================================= */
+
+:root{
+    --amarillo:#FFD200;
+    --amarillo-hover:#E6BD00;
+    --azul:#003DA5;
+    --azul-hover:#002B7A;
+    --azul-suave:#EEF3FB;
+    --blanco:#FFFFFF;
+    --gris-fondo:#F3F5F9;
+    --gris-borde:#DDE2EB;
+    --gris-texto:#5A6270;
+    --texto:#1F2937;
+    --radio:14px;
+    --sombra:0 2px 10px rgba(16,24,40,.06);
+    --sombra-hover:0 10px 24px rgba(16,24,40,.12);
+}
+
+html{ -webkit-text-size-adjust:100%; }
+
+body{
+    background:var(--gris-fondo);
+    color:var(--texto);
+    font-family:'Inter','Segoe UI',system-ui,-apple-system,Roboto,sans-serif;
+    line-height:1.5;
+}
+
+h1,h2,h3,h4,h5,h6{ letter-spacing:-.01em; }
+
+/* Foco visible (teclado) */
+a:focus-visible,
+button:focus-visible,
+.btn:focus-visible,
+.form-control:focus-visible,
+.form-select:focus-visible{
+    outline:3px solid rgba(0,61,165,.45);
+    outline-offset:2px;
+}
+
+/* ===== SIDEBAR ===== */
+
+.sidebar{
+    background:var(--amarillo);
+    padding:0 0 20px;
+    box-shadow:2px 0 14px rgba(16,24,40,.08);
+}
+
+/* Marca */
+.menu-cabecera{ padding:16px 16px 6px; }
+
+.menu-marca{ display:flex; align-items:center; gap:12px; }
+
+.menu-logo{
+    width:44px;
+    height:44px;
+    border-radius:12px;
+    background:var(--azul);
+    color:var(--amarillo);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:22px;
+    flex-shrink:0;
+}
+
+.menu-marca-texto{
+    color:var(--azul);
+    font-weight:800;
+    font-size:21px;
+    letter-spacing:-.01em;
+}
+
+/* Tarjeta de usuario */
+.menu-usuario{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin:10px 12px 4px;
+    padding:10px 12px;
+    background:rgba(255,255,255,.55);
+    border-radius:12px;
+}
+
+.menu-avatar{
+    width:40px;
+    height:40px;
+    border-radius:50%;
+    background:var(--azul-suave);
+    color:var(--azul);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:22px;
+    flex-shrink:0;
+}
+
+.menu-usuario-datos{ min-width:0; }
+
+.menu-usuario-nombre{
+    color:var(--azul);
+    font-weight:700;
+    font-size:14px;
+    line-height:1.25;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+}
+
+.menu-usuario-rol{
+    color:var(--gris-texto);
+    font-size:12.5px;
+    font-weight:600;
+    display:flex;
+    align-items:center;
+    gap:5px;
+}
+
+.menu-usuario-rol i{ color:var(--azul); }
+
+/* Titulos de seccion */
+.menu-seccion{
+    color:var(--azul);
+    opacity:.75;
+    font-size:11px;
+    font-weight:800;
+    letter-spacing:.09em;
+    text-transform:uppercase;
+    padding:16px 22px 4px;
+}
+
+/* Opciones */
+.sidebar a.menu-item{
+    position:relative;
+    color:var(--azul);
+    text-decoration:none;
+    display:flex;
+    align-items:center;
+    padding:10px 14px;
+    margin:2px 12px;
+    border-radius:12px;
+    font-weight:600;
+    font-size:14.5px;
+    transition:background .2s ease, color .2s ease, transform .2s ease;
+}
+
+.sidebar a.menu-item i{
+    width:24px;
+    font-size:20px;
+    line-height:1;
+    text-align:center;
+    margin-right:12px;
+    color:var(--azul);
+    transition:color .2s ease;
+    flex-shrink:0;
+}
+
+.menu-texto{ flex:1; min-width:0; }
+
+.sidebar a.menu-item:hover{
+    background:var(--azul);
+    color:var(--blanco);
+    transform:translateX(4px);
+}
+
+.sidebar a.menu-item:hover i{ color:var(--blanco); }
+
+/* Opcion activa: pastilla azul + barra amarilla a la izquierda */
+.sidebar a.menu-item.active{
+    background:var(--azul);
+    color:var(--blanco);
+    box-shadow:0 4px 12px rgba(0,61,165,.35);
+}
+
+.sidebar a.menu-item.active::before{
+    content:"";
+    position:absolute;
+    left:0;
+    top:9px;
+    bottom:9px;
+    width:4px;
+    border-radius:0 4px 4px 0;
+    background:var(--amarillo);
+}
+
+.sidebar a.menu-item.active i{ color:var(--amarillo); }
+.sidebar a.menu-item.active:hover{ background:var(--azul-hover); transform:none; }
+
+/* Globo de alertas (stock bajo / por vencer) */
+.menu-badge{
+    background:#DC3545;
+    color:var(--blanco);
+    font-size:11px;
+    font-weight:700;
+    min-width:20px;
+    height:20px;
+    padding:0 6px;
+    border-radius:10px;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+}
+
+/* Cerrar sesion */
+.menu-pie{
+    margin-top:16px;
+    padding-top:10px;
+    border-top:1px solid rgba(0,61,165,.14);
+    margin-left:12px;
+    margin-right:12px;
+}
+
+.menu-pie a.menu-item{ margin-left:0; margin-right:0; }
+
+/* Boton hamburguesa (solo celular/tablet vertical) */
+.btn-menu{
+    background:var(--azul);
+    color:var(--blanco);
+    border:none;
+    border-radius:12px;
+    width:44px;
+    height:44px;
+    margin-right:0;
+    font-size:24px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+.btn-menu:hover{ background:var(--azul-hover); color:var(--blanco); }
+
+/* Escritorio: menu contraido (solo iconos) que se expande al pasar el mouse.
+   Se superpone al contenido, por eso la pagina no se mueve. */
+@media (min-width:768px){
+
+    .sidebar{
+        position:fixed;
+        top:0;
+        left:0;
+        height:100vh;
+        width:76px;
+        flex:none;
+        z-index:1035;
+        overflow-x:hidden;
+        overflow-y:auto;
+        transition:width .28s cubic-bezier(.4,0,.2,1), box-shadow .28s ease;
+
+        /* Scroll invisible (sigue funcionando con la rueda del mouse) */
+        scrollbar-width:none;
+        -ms-overflow-style:none;
+    }
+
+    .sidebar::-webkit-scrollbar{ display:none; }
+
+    .sidebar:hover,
+    .sidebar:focus-within{
+        width:262px;
+        box-shadow:6px 0 28px rgba(16,24,40,.22);
+    }
+
+    /* El contenido ocupa todo el ancho menos la barra angosta */
+    .row > .contenido-principal{
+        flex:0 0 auto;
+        width:calc(100% - 76px);
+        max-width:none;
+        margin-left:76px;
+        transition:margin-left .28s cubic-bezier(.4,0,.2,1),
+                   width .28s cubic-bezier(.4,0,.2,1);
+    }
+
+    /* Menu expandido: el contenido se corre y se reajusta, sin quedar tapado.
+       (el menu y el contenido son hermanos dentro de .row) */
+    .sidebar:hover ~ .contenido-principal,
+    .sidebar:focus-within ~ .contenido-principal{
+        width:calc(100% - 262px);
+        margin-left:262px;
+    }
+
+    /* Textos: ocultos al contraer, visibles al expandir */
+    .menu-marca-texto,
+    .menu-usuario-datos,
+    .menu-texto{
+        white-space:nowrap;
+        opacity:0;
+        transition:opacity .15s ease;
+    }
+
+    .sidebar:hover .menu-marca-texto,
+    .sidebar:hover .menu-usuario-datos,
+    .sidebar:hover .menu-texto,
+    .sidebar:focus-within .menu-marca-texto,
+    .sidebar:focus-within .menu-usuario-datos,
+    .sidebar:focus-within .menu-texto{
+        opacity:1;
+        transition-delay:.08s;
+    }
+
+    /* Tarjeta de usuario: solo avatar al contraer (misma altura siempre) */
+    .menu-usuario{
+        padding:10px 6px;
+        background:transparent;
+        transition:background .25s ease, padding .25s ease;
+    }
+    .sidebar:hover .menu-usuario,
+    .sidebar:focus-within .menu-usuario{
+        padding:10px 12px;
+        background:rgba(255,255,255,.55);
+    }
+
+    /* Titulos de seccion: linea fina al contraer, texto al expandir */
+    .menu-seccion{
+        position:relative;
+        height:34px;
+        padding:14px 22px 0;
+        line-height:16px;
+        white-space:nowrap;
+        overflow:hidden;
+        text-overflow:clip;
+        color:transparent;
+        transition:color .15s ease;
+    }
+
+    .menu-seccion::after{
+        content:"";
+        position:absolute;
+        left:50%;
+        top:24px;
+        width:18px;
+        height:2px;
+        margin-left:-9px;
+        border-radius:2px;
+        background:rgba(0,61,165,.22);
+        transition:opacity .15s ease;
+    }
+
+    .sidebar:hover .menu-seccion,
+    .sidebar:focus-within .menu-seccion{ color:var(--azul); }
+
+    .sidebar:hover .menu-seccion::after,
+    .sidebar:focus-within .menu-seccion::after{ opacity:0; }
+
+    /* Alertas: puntito rojo sobre el icono al contraer, numero al expandir */
+    .menu-badge{
+        position:absolute;
+        top:8px;
+        left:33px;
+        min-width:9px;
+        height:9px;
+        padding:0;
+        font-size:0;
+        border:none;
+        box-shadow:0 0 0 2px var(--amarillo);
+    }
+
+    .sidebar:hover .menu-badge,
+    .sidebar:focus-within .menu-badge{
+        position:static;
+        min-width:20px;
+        height:20px;
+        padding:0 6px;
+        font-size:11px;
+        box-shadow:none;
+    }
+}
+
+/* ===== ENCABEZADO ===== */
+
+.header-bienvenida{ margin-bottom:6px; }
+
+.header-bienvenida h2{
+    font-weight:800;
+    color:var(--azul);
+    margin:0;
+}
+
+.header-bienvenida .subtitulo{
+    color:var(--gris-texto);
+    font-size:14px;
+    margin-top:2px;
+}
+
+.btn-notif{
+    background:var(--blanco);
+    color:var(--azul);
+    border:1px solid var(--gris-borde);
+    font-weight:600;
+    border-radius:12px;
+    transition:all .2s ease;
+}
+
+.btn-notif:hover{
+    background:var(--azul);
+    color:var(--blanco);
+    border-color:var(--azul);
+}
+
+/* ===== TARJETAS DEL DASHBOARD ===== */
+
+.card-dashboard{
+    border:none;
+    border-radius:var(--radio);
+    box-shadow:var(--sombra);
+    transition:transform .25s ease, box-shadow .25s ease;
+    border-top:4px solid var(--amarillo);
+    overflow:hidden;
+}
+
+.card-dashboard:hover{
+    transform:translateY(-4px);
+    box-shadow:var(--sombra-hover);
+}
+
+.card-dashboard h5,
+.card-dashboard h6{
+    color:var(--azul);
+    font-weight:700;
+    margin-bottom:2px;
+}
+
+.numero{
+    font-size:28px;
+    font-weight:800;
+    line-height:1.2;
+}
+
+/* ===== ICONOS CIRCULARES ===== */
+
+.icon-circle{
+    width:54px;
+    height:54px;
+    min-width:54px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:23px;
+    transition:transform .25s ease;
+}
+
+.card-dashboard:hover .icon-circle{ transform:scale(1.08); }
+
+.icon-success{ background:#DDF5E6; color:#146C43; }
+.icon-primary{ background:#DCE9FF; color:var(--azul); }
+.icon-dark{ background:#E6E6E6; color:#1A1A1A; }
+.icon-warning{ background:#FFF2CC; color:#8A6800; }
+.icon-danger{ background:#FBE0E0; color:#B02A37; }
+
+/* ===== ALERTAS ===== */
+
+.alert{
+    border-radius:12px;
+    border-left:5px solid transparent;
+    box-shadow:var(--sombra);
+}
+
+.alert-danger{ border-left-color:#dc3545; }
+
+.alert-warning{
+    border-left-color:var(--amarillo);
+    background:#FFF8DC;
+    color:#6B5000;
+}
+
+.alert-dark{ border-left-color:var(--azul); }
+
+/* ===== BOTONES ===== */
+
+.btn{
+    border-radius:10px;
+    font-weight:600;
+    transition:background-color .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+
+.btn-success,
+.btn-primary{
+    background-color:var(--azul);
+    border-color:var(--azul);
+    color:var(--blanco);
+}
+
+.btn-success:hover,
+.btn-primary:hover{
+    background-color:var(--azul-hover);
+    border-color:var(--azul-hover);
+    color:var(--blanco);
+}
+
+.btn-warning{
+    background-color:var(--amarillo);
+    border-color:var(--amarillo);
+    color:var(--azul);
+    font-weight:700;
+}
+
+.btn-warning:hover{
+    background-color:var(--amarillo-hover);
+    border-color:var(--amarillo-hover);
+    color:var(--azul);
+}
+
+.text-warning{ color:#A67C00 !important; }
+
+/* ===== FORMULARIOS ===== */
+
+.form-label{
+    font-weight:600;
+    color:var(--texto);
+    margin-bottom:.35rem;
+}
+
+.form-control,
+.form-select{
+    border:1px solid var(--gris-borde);
+    border-radius:10px;
+    padding:.6rem .85rem;
+    background-color:var(--blanco);
+    transition:border-color .2s ease, box-shadow .2s ease;
+}
+
+.form-control:focus,
+.form-select:focus{
+    border-color:var(--azul);
+    box-shadow:0 0 0 3px rgba(0,61,165,.15);
+}
+
+.input-group-text{
+    border-color:var(--gris-borde);
+    border-radius:10px;
+}
+
+/* ===== TARJETA DE CONTENIDO (TABLAS Y FORMULARIOS) ===== */
+
+.card-resumen{
+    border:none;
+    border-radius:var(--radio);
+    box-shadow:var(--sombra);
+    border-top:4px solid var(--azul);
+    background:var(--blanco);
+}
+
+.card-resumen h4{
+    color:var(--azul);
+    font-weight:800;
+}
+
+.card-resumen hr{
+    border-top:3px solid var(--amarillo);
+    opacity:1;
+    width:60px;
+}
+
+/* ===== TABLAS ===== */
+
+.table{ --bs-table-bg:transparent; margin-bottom:0; }
+
+.table thead{
+    background:var(--azul);
+    color:var(--blanco);
+}
+
+.table thead th{
+    background:var(--azul);
+    color:var(--blanco);
+    border-color:var(--azul);
+    font-weight:600;
+    font-size:13px;
+    text-transform:uppercase;
+    letter-spacing:.04em;
+    white-space:nowrap;
+}
+
+.table > :not(caption) > * > *{ padding:.8rem .9rem; }
+.table td,
+.table th{ vertical-align:middle; }
+
+.table-hover tbody tr:hover{ background-color:var(--azul-suave); }
+
+.badge{ font-weight:600; border-radius:8px; padding:.45em .7em; }
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+/* Tablet vertical y celular */
+@media (max-width:767.98px){
+
+    .sidebar{
+        min-height:auto;
+        height:auto;
+        padding-bottom:6px;
+        box-shadow:0 2px 10px rgba(16,24,40,.12);
+    }
+
+    .sidebar .menu-cabecera{ padding:8px 12px; }
+    .sidebar h3{ font-size:1.25rem; padding:0 !important; }
+
+    .sidebar a{ padding:13px 14px; }
+    .sidebar a:hover{ transform:none; }
+
+    /* Menos espacio interno en el contenido */
+    .p-4{ padding:1rem !important; }
+    .p-5{ padding:1.25rem !important; }
+
+    .header-bienvenida h2{ font-size:1.35rem; }
+    .numero{ font-size:24px; }
+
+    /* Tablas con desplazamiento horizontal, sin romper la pagina */
+    .table{
+        display:block;
+        width:100%;
+        overflow-x:auto;
+        -webkit-overflow-scrolling:touch;
+    }
+
+    /* Botones y campos comodos para dedos (minimo ~44px) */
+    .btn{ min-height:44px; }
+    .form-control,
+    .form-select{ min-height:44px; font-size:16px; } /* 16px evita el zoom en iPhone */
+}
+
+/* Tablet horizontal / laptop pequena */
+@media (min-width:768px) and (max-width:991.98px){
+    .sidebar a{ font-size:14px; padding:10px 10px; }
+    .sidebar a i{ margin-right:8px; }
+}

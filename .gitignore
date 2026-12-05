@@ -1,0 +1,8 @@
+target/
+.vscode/*
+!.vscode/tasks.json
+!.vscode/settings.json
+!.vscode/extensions.json
+.classpath
+.project
+.settings/
