@@ -46,6 +46,7 @@ String subtituloPagina =
 request.setAttribute("badgeStockBajo", stockBajo);
 request.setAttribute("badgePorVencer", porVencer);
 %>
+<link rel="icon" href="favicon.ico">
 <link rel="stylesheet" href="css/tema.css?v=2">
 <script src="js/tema.js?v=2"></script>
 <%-- Menu lateral: se arma segun el rol (ver menu.jsp) --%>
