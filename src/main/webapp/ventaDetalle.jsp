@@ -58,6 +58,44 @@ request.setAttribute("tituloPagina", "Panel Administrativo");
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <link href="css/estilo.css" rel="stylesheet">
+<style>
+    /* Secciones de la pantalla de venta */
+    .venta-seccion{ border:none; border-radius:var(--radio); box-shadow:var(--sombra); }
+    .venta-seccion-titulo{
+        display:flex; align-items:center; gap:.55rem;
+        font-weight:700; color:var(--azul); margin-bottom:1rem;
+    }
+    .venta-seccion-titulo i{
+        width:30px; height:30px; border-radius:9px;
+        display:inline-flex; align-items:center; justify-content:center;
+        background:#FFF2CC; color:#8A6800; font-size:.95rem;
+    }
+    .venta-thead th{
+        background:var(--azul); color:var(--blanco);
+        font-size:.78rem; font-weight:600; letter-spacing:.04em;
+        text-transform:uppercase; border:none; padding:.85rem .75rem;
+    }
+    .venta-vacio{ text-align:center; padding:2rem 1rem; color:var(--gris-texto); }
+    .venta-vacio-icono{
+        width:56px; height:56px; margin:0 auto .6rem; border-radius:50%;
+        display:flex; align-items:center; justify-content:center;
+        background:var(--gris-fondo); font-size:1.5rem;
+    }
+    .venta-resumen-fila{
+        display:flex; justify-content:space-between; align-items:center;
+        padding:.6rem 0; border-bottom:1px dashed var(--gris-borde);
+    }
+    .venta-total-caja{
+        display:flex; justify-content:space-between; align-items:center;
+        background:var(--azul-suave); border-left:5px solid var(--amarillo);
+        border-radius:12px; padding:.9rem 1rem;
+    }
+    .venta-total{ font-size:1.6rem; font-weight:800; color:var(--azul); }
+    .venta-vuelto{
+        background:#FFF2CC; color:#8A6800; border-radius:12px;
+        padding:.6rem 1rem; font-size:1.05rem;
+    }
+</style>
 </head>
 
 <body>
@@ -70,219 +108,269 @@ request.setAttribute("tituloPagina", "Panel Administrativo");
             <div class="card card-resumen">
                 <div class="card-body">
 
-                    <h4 class="mb-3">Registro de Venta</h4>
-                    <hr>
+                    <h4 class="mb-1">Registro de Venta</h4>
+                    <p class="text-muted small mb-4">Agrega los productos, completa los datos del comprobante y confirma el cobro.</p>
 
-                    <!-- FORMULARIO AGREGAR PRODUCTO -->
-                    <form action="ServletAgregarDetalle" method="post">
-                        <div class="row">
+                    <!-- 1. AGREGAR PRODUCTO -->
+                    <div class="card venta-seccion mb-4">
+                        <div class="card-body">
+                            <div class="venta-seccion-titulo"><i class="bi bi-cart-plus"></i> Agregar producto</div>
+                            <form action="ServletAgregarDetalle" method="post">
+                                <div class="row g-3 align-items-end">
+                                    <div class="col-md-7 position-relative">
+                                        <label class="form-label small fw-semibold">Producto</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text"><i class="bi bi-search"></i></span>
+                                            <input type="text"
+                                                   id="buscarProducto"
+                                                   class="form-control"
+                                                   placeholder="Escribe el nombre del producto..."
+                                                   autocomplete="off"
+                                                   required>
+                                        </div>
+                                        <input type="hidden" id="idProductoSeleccionado" name="idProducto">
+                                        <div id="sugerenciasProducto"
+                                             class="list-group"
+                                             style="position:absolute; z-index:1000; width:100%;">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-2">
+                                        <label class="form-label small fw-semibold">Cantidad</label>
+                                        <input type="number"
+                                               min="1"
+                                               step="1"
+                                               required
+                                               value=""
+                                               name="cantidad"
+                                               id="txtCantidad"
+                                               class="form-control">
+                                    </div>
+                                    <div class="col-md-3">
+                                        <button type="submit" class="btn btn-primary w-100">
+                                            <i class="bi bi-plus-lg"></i> Agregar
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
 
-                            <div class="col-md-5 position-relative">
-                                <label>Producto</label>
-                                <input type="text"
-                                       id="buscarProducto"
-                                       class="form-control"
-                                       placeholder="Escribe el nombre del producto..."
-                                       autocomplete="off"
-                                       required>
-                                <input type="hidden"
-                                       id="idProductoSeleccionado"
-                                       name="idProducto">
-                                <div id="sugerenciasProducto"
-                                     class="list-group"
-                                     style="position:absolute; z-index:1000; width:100%;">
+                    <!-- 2. DETALLE DE LA VENTA -->
+                    <div class="card venta-seccion mb-4">
+                        <div class="card-body p-0">
+                            <div class="table-responsive">
+                                <table class="table align-middle mb-0">
+                                    <thead class="venta-thead">
+                                        <tr>
+                                            <th class="ps-3">Producto</th>
+                                            <th class="text-center">Cantidad</th>
+                                            <th class="text-end">Precio unit.</th>
+                                            <th class="text-end">Subtotal</th>
+                                            <th class="text-center pe-3">Acci&oacute;n</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                    <% if(carrito.isEmpty()){ %>
+                                        <tr>
+                                            <td colspan="5">
+                                                <div class="venta-vacio">
+                                                    <div class="venta-vacio-icono"><i class="bi bi-cart"></i></div>
+                                                    <div class="fw-semibold">No hay productos agregados</div>
+                                                    <div class="small">Busca un producto y agr&eacute;galo para iniciar la venta.</div>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    <% } %>
+                                    <% for(int i = 0; i < carrito.size(); i++){
+                                           BeanCarrito c = carrito.get(i); %>
+                                        <tr>
+                                            <td class="ps-3"><%=Html.escape(c.getNombreProducto())%></td>
+                                            <td class="text-center"><%=c.getCantidad()%></td>
+                                            <td class="text-end">S/ <%=String.format("%.2f", c.getPrecio())%></td>
+                                            <td class="text-end fw-semibold">S/ <%=String.format("%.2f", c.getSubtotal())%></td>
+                                            <td class="text-center pe-3">
+                                                <form action="ServletQuitarDetalle" method="post" class="m-0">
+                                                    <input type="hidden" name="indice" value="<%=i%>">
+                                                    <button type="submit" class="btn btn-sm btn-outline-danger" title="Quitar producto">
+                                                        <i class="bi bi-trash"></i>
+                                                    </button>
+                                                </form>
+                                            </td>
+                                        </tr>
+                                    <% } %>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3. COMPROBANTE, PAGO Y RESUMEN -->
+                    <form action="ServletConfirmarVenta" method="post">
+                    <div class="row g-4">
+
+                        <div class="col-lg-7">
+                            <div class="card venta-seccion h-100">
+                                <div class="card-body">
+
+                                    <div class="venta-seccion-titulo"><i class="bi bi-receipt"></i> Datos del comprobante</div>
+
+                                    <div class="mb-3">
+                                        <label for="tipoComprobante" class="form-label small fw-semibold">Tipo de comprobante</label>
+                                        <select name="tipoComprobante" id="tipoComprobante"
+                                                class="form-select"
+                                                onchange="cambiarComprobante(this.value)">
+                                            <option value="BOLETA" <%= "BOLETA".equals(compTipo) ? "selected" : "" %>>Boleta</option>
+                                            <option value="FACTURA" <%= "FACTURA".equals(compTipo) ? "selected" : "" %>>Factura</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="row g-3 mb-3">
+                                        <div class="col-md-4">
+                                            <label for="clienteDocumento" id="lblDocumento" class="form-label small fw-semibold">DNI (opcional)</label>
+                                            <input type="text"
+                                                   name="clienteDocumento"
+                                                   id="clienteDocumento"
+                                                   class="form-control"
+                                                   maxlength="8"
+                                                   inputmode="numeric"
+                                                   autocomplete="off"
+                                                   placeholder="8 d&iacute;gitos"
+                                                   value="<%=Html.escape(compDoc)%>"
+                                                   oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+                                        </div>
+                                        <div class="col-md-8">
+                                            <label for="clienteNombre" id="lblNombre" class="form-label small fw-semibold">Nombre (opcional)</label>
+                                            <input type="text"
+                                                   name="clienteNombre"
+                                                   id="clienteNombre"
+                                                   class="form-control"
+                                                   maxlength="150"
+                                                   autocomplete="off"
+                                                   placeholder="Cliente varios"
+                                                   value="<%=Html.escape(compNombre)%>">
+                                        </div>
+                                        <div class="col-12" id="divDireccion" style="display:none;">
+                                            <label for="clienteDireccion" class="form-label small fw-semibold">Direcci&oacute;n</label>
+                                            <input type="text"
+                                                   name="clienteDireccion"
+                                                   id="clienteDireccion"
+                                                   class="form-control"
+                                                   maxlength="200"
+                                                   autocomplete="off"
+                                                   placeholder="Direcci&oacute;n fiscal del cliente"
+                                                   value="<%=Html.escape(compDir)%>">
+                                        </div>
+                                    </div>
+
+                                    <div class="venta-seccion-titulo mt-4"><i class="bi bi-credit-card"></i> Pago</div>
+
+                                    <div class="mb-3">
+                                        <label for="metodoPago" class="form-label small fw-semibold">M&eacute;todo de pago</label>
+                                        <select name="metodoPago" id="metodoPago"
+                                                class="form-select"
+                                                onchange="mostrarEfectivo(this.value)">
+                                            <option value="EFECTIVO">Efectivo</option>
+                                            <option value="YAPE">Yape</option>
+                                            <option value="PLIN">Plin</option>
+                                            <option value="TARJETA_DEBITO">Tarjeta D&eacute;bito</option>
+                                            <option value="TARJETA_CREDITO">Tarjeta Cr&eacute;dito</option>
+                                        </select>
+                                    </div>
+
+                                    <!-- Monto entregado y vuelto (solo efectivo) -->
+                                    <div id="divEfectivo" class="row g-3 align-items-end mb-3">
+                                        <div class="col-md-6">
+                                            <label class="form-label small fw-semibold">Monto entregado</label>
+                                            <div class="input-group">
+                                                <span class="input-group-text">S/</span>
+                                                <input type="number"
+                                                       name="montoEntrega"
+                                                       id="montoEntrega"
+                                                       class="form-control"
+                                                       step="0.05"
+                                                       min="0"
+                                                       placeholder="0.00"
+                                                       oninput="calcularVuelto(this.value)"
+                                                       onblur="formatearEntrega(this)">
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="venta-vuelto">Vuelto: <strong>S/ <span id="vuelto">0.00</span></strong></div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Referencia del pago electronico (tarjeta o Yape/Plin) -->
+                                    <div id="divReferencia" class="row g-3 mb-3" style="display:none">
+                                        <div class="col-md-4" id="colUltimos4" style="display:none">
+                                            <label class="form-label small fw-semibold">&Uacute;ltimos 4 d&iacute;gitos</label>
+                                            <input type="text" name="txtUltimos4" id="txtUltimos4"
+                                                   class="form-control" maxlength="4" inputmode="numeric"
+                                                   placeholder="1234" autocomplete="off">
+                                        </div>
+                                        <div class="col-md-4" id="colAutorizacion" style="display:none">
+                                            <label class="form-label small fw-semibold">C&oacute;digo de autorizaci&oacute;n</label>
+                                            <input type="text" name="txtAutorizacion" id="txtAutorizacion"
+                                                   class="form-control" maxlength="6"
+                                                   placeholder="Del voucher" autocomplete="off">
+                                        </div>
+                                        <div class="col-md-6" id="colOperacion" style="display:none">
+                                            <label class="form-label small fw-semibold">C&oacute;digo de operaci&oacute;n</label>
+                                            <input type="text" name="txtOperacion" id="txtOperacion"
+                                                   class="form-control" maxlength="20"
+                                                   placeholder="C&oacute;digo de la app" autocomplete="off">
+                                        </div>
+                                    </div>
+
                                 </div>
                             </div>
-
-                            <div class="col-md-3">
-                                <label>Cantidad</label>
-                                <input type="number"
-                                       min="1"
-                                       step="1"
-                                       required
-                                       value=""
-                                       name="cantidad"
-                                       id="txtCantidad"
-                                       class="form-control">
-                            </div>
-
-                            <div class="col-md-2">
-                                <br>
-                                <button type="submit" class="btn btn-success">Agregar</button>
-                            </div>
-
                         </div>
-                    </form>
 
-                    <hr>
+                        <div class="col-lg-5">
+                            <div class="card venta-seccion h-100">
+                                <div class="card-body d-flex flex-column">
 
-                    <!-- TABLA DEL CARRITO -->
-                    <table class="table table-bordered table-hover align-middle">
-                        <thead>
-                            <tr>
-                                <th>Producto</th>
-                                <th>Cantidad</th>
-                                <th>Precio</th>
-                                <th>Subtotal</th>
-                                <th class="text-center">Acci&oacute;n</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                        <% for(int i = 0; i < carrito.size(); i++){
-                               BeanCarrito c = carrito.get(i); %>
-                            <tr>
-                                <td><%=Html.escape(c.getNombreProducto())%></td>
-                                <td><%=c.getCantidad()%></td>
-                                <td>S/ <%=String.format("%.2f", c.getPrecio())%></td>
-                                <td>S/ <%=String.format("%.2f", c.getSubtotal())%></td>
-                                <td class="text-center">
-                                    <form action="ServletQuitarDetalle" method="post" class="m-0">
-                                        <input type="hidden" name="indice" value="<%=i%>">
-                                        <button type="submit" class="btn btn-sm btn-outline-danger" title="Quitar producto">
-                                            <i class="bi bi-trash"></i>
+                                    <div class="venta-seccion-titulo"><i class="bi bi-calculator"></i> Resumen de la venta</div>
+
+                                    <div class="venta-resumen-fila">
+                                        <span>OP. Exonerada</span>
+                                        <strong>S/ <%=String.format("%.2f", opExonerada)%></strong>
+                                    </div>
+                                    <div class="venta-resumen-fila">
+                                        <span>OP. Gravada</span>
+                                        <strong>S/ <%=String.format("%.2f", opGravada)%></strong>
+                                    </div>
+                                    <div class="venta-resumen-fila">
+                                        <span>IGV (18%)</span>
+                                        <strong>S/ <%=String.format("%.2f", igv)%></strong>
+                                    </div>
+
+                                    <div class="venta-total-caja mt-3">
+                                        <span class="fw-bold">TOTAL A PAGAR</span>
+                                        <span class="venta-total">S/ <%=String.format("%.2f", total)%></span>
+                                    </div>
+
+                                    <% if(carrito.isEmpty()){ %>
+                                    <div class="small text-muted mt-3">
+                                        <i class="bi bi-info-circle"></i>
+                                        Completa los campos y agrega productos para registrar la venta.
+                                    </div>
+                                    <% } %>
+
+                                    <div class="mt-auto pt-4 d-flex gap-2">
+                                        <button type="submit" class="btn btn-primary flex-fill">
+                                            <i class="bi bi-check2-circle"></i> Confirmar Venta
                                         </button>
-                                    </form>
-                                </td>
-                            </tr>
-                        <% } %>
-                        </tbody>
-                    </table>
+                                        <a href="principal.jsp" class="btn btn-outline-secondary">
+                                            <i class="bi bi-arrow-left"></i> Volver
+                                        </a>
+                                    </div>
 
-                    <!-- RESUMEN IGV -->
-                    <table class="table table-borderless w-auto ms-auto">
-                        <tr>
-                            <td>OP. Exonerada:</td>
-                            <td class="text-end"><strong>S/ <%=String.format("%.2f", opExonerada)%></strong></td>
-                        </tr>
-                        <tr>
-                            <td>OP. Gravada:</td>
-                            <td class="text-end"><strong>S/ <%=String.format("%.2f", opGravada)%></strong></td>
-                        </tr>
-                        <tr>
-                            <td>IGV (18%):</td>
-                            <td class="text-end"><strong>S/ <%=String.format("%.2f", igv)%></strong></td>
-                        </tr>
-                        <tr class="border-top">
-                            <td><h5>Total:</h5></td>
-                            <td class="text-end"><h5>S/ <%=String.format("%.2f", total)%></h5></td>
-                        </tr>
-                    </table>
-
-                    <!-- FORMULARIO CONFIRMAR VENTA -->
-                    <form action="ServletConfirmarVenta" method="post">
-
-                        <!-- Tipo de comprobante y datos del cliente -->
-                        <div class="row mb-3">
-                            <div class="col-md-4">
-                                <label for="tipoComprobante"><strong>Tipo de comprobante:</strong></label>
-                                <select name="tipoComprobante" id="tipoComprobante"
-                                        class="form-select"
-                                        onchange="cambiarComprobante(this.value)">
-                                    <option value="BOLETA" <%= "BOLETA".equals(compTipo) ? "selected" : "" %>>Boleta</option>
-                                    <option value="FACTURA" <%= "FACTURA".equals(compTipo) ? "selected" : "" %>>Factura</option>
-                                </select>
+                                </div>
                             </div>
                         </div>
 
-                        <div class="row mb-3">
-                            <div class="col-md-3">
-                                <label for="clienteDocumento" id="lblDocumento"><strong>DNI (opcional):</strong></label>
-                                <input type="text"
-                                       name="clienteDocumento"
-                                       id="clienteDocumento"
-                                       class="form-control"
-                                       maxlength="8"
-                                       inputmode="numeric"
-                                       autocomplete="off"
-                                       placeholder="8 dígitos"
-                                       value="<%=Html.escape(compDoc)%>"
-                                       oninput="this.value = this.value.replace(/[^0-9]/g, '')">
-                            </div>
-                            <div class="col-md-4">
-                                <label for="clienteNombre" id="lblNombre"><strong>Nombre (opcional):</strong></label>
-                                <input type="text"
-                                       name="clienteNombre"
-                                       id="clienteNombre"
-                                       class="form-control"
-                                       maxlength="150"
-                                       autocomplete="off"
-                                       placeholder="Cliente varios"
-                                       value="<%=Html.escape(compNombre)%>">
-                            </div>
-                            <div class="col-md-5" id="divDireccion" style="display:none;">
-                                <label for="clienteDireccion"><strong>Dirección:</strong></label>
-                                <input type="text"
-                                       name="clienteDireccion"
-                                       id="clienteDireccion"
-                                       class="form-control"
-                                       maxlength="200"
-                                       autocomplete="off"
-                                       placeholder="Dirección fiscal del cliente"
-                                       value="<%=Html.escape(compDir)%>">
-                            </div>
-                        </div>
-
-                        <!-- Método de pago -->
-                        <div class="row mb-3">
-                            <div class="col-md-4">
-                                <label><strong>Método de Pago:</strong></label>
-                                <select name="metodoPago" id="metodoPago"
-                                        class="form-select"
-                                        onchange="mostrarEfectivo(this.value)">
-                                    <option value="EFECTIVO"> Efectivo</option>
-                                    <option value="YAPE">Yape</option>
-                                    <option value="PLIN"> Plin</option>
-                                    <option value="TARJETA_DEBITO"> Tarjeta Débito</option>
-                                    <option value="TARJETA_CREDITO">Tarjeta Crédito</option>
-                                </select>
-                            </div>
-                        </div>
-
-                        <!-- Monto entregado y vuelto (solo efectivo) -->
-                        <div id="divEfectivo" class="row mb-3">
-                            <div class="col-md-3">
-                                <label><strong>Monto entregado:</strong></label>
-                                <input type="number"
-							       name="montoEntrega"
-							       id="montoEntrega"
-							       class="form-control"
-							       step="0.05"
-							       min="0"
-							       placeholder="S/ 0.00"
-							       oninput="calcularVuelto(this.value)"
-                                       onblur="formatearEntrega(this)">
-                            </div>
-                            <div class="col-md-3 d-flex align-items-end">
-                                <h5>Vuelto: S/ <span id="vuelto">0.00</span></h5>
-                            </div>
-                        </div>
-
-                        <!-- Referencia del pago electronico (tarjeta o Yape/Plin) -->
-                        <div id="divReferencia" class="row mb-3" style="display:none">
-                            <div class="col-md-3" id="colUltimos4" style="display:none">
-                                <label><strong>Últimos 4 dígitos de la tarjeta:</strong></label>
-                                <input type="text" name="txtUltimos4" id="txtUltimos4"
-                                       class="form-control" maxlength="4" inputmode="numeric"
-                                       placeholder="1234" autocomplete="off">
-                            </div>
-                            <div class="col-md-3" id="colAutorizacion" style="display:none">
-                                <label><strong>Código de autorización:</strong></label>
-                                <input type="text" name="txtAutorizacion" id="txtAutorizacion"
-                                       class="form-control" maxlength="6"
-                                       placeholder="Del voucher" autocomplete="off">
-                            </div>
-                            <div class="col-md-4" id="colOperacion" style="display:none">
-                                <label><strong>Código de operación:</strong></label>
-                                <input type="text" name="txtOperacion" id="txtOperacion"
-                                       class="form-control" maxlength="20"
-                                       placeholder="Código de la app" autocomplete="off">
-                            </div>
-                        </div>
-                        <input type="hidden" id="totalHidden" value="<%=total%>">
-
-                        <button class="btn btn-primary">Confirmar Venta</button>
-                        <a href="principal.jsp" class="btn btn-secondary ms-2">Volver</a>
-
+                    </div>
+                    <input type="hidden" id="totalHidden" value="<%=total%>">
                     </form>
 
                 </div>
