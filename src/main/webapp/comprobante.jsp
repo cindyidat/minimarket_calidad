@@ -82,7 +82,7 @@ request.setAttribute("tituloPagina", "Panel Administrativo");
         color: #212529;
         font-size: 14px;
     }
-    .comprobante .empresa h5 { font-weight: 800; margin-bottom: 4px; }
+    .comprobante .empresa h3 { font-weight: 800; margin-bottom: 4px; }
     .comprobante .empresa p  { margin: 0; font-size: 13px; color: #495057; }
     .comprobante .caja-numero {
         border: 2px solid #212529;
@@ -248,7 +248,7 @@ request.setAttribute("tituloPagina", "Panel Administrativo");
                         <div class="d-flex justify-content-between align-items-start flex-wrap gap-3">
 
                             <div class="empresa">
-                                <h5><%= Empresa.RAZON_SOCIAL %></h5>
+                                <h3 class="h5"><%= Empresa.RAZON_SOCIAL %></h3>
                                 <p><%= Empresa.NOMBRE_COMERCIAL %></p>
                                 <p><%= Empresa.DIRECCION %></p>
                                 <p>Tel&eacute;fono: <%= Empresa.TELEFONO %></p>
