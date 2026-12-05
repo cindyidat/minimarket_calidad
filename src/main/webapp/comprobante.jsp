@@ -114,6 +114,23 @@ request.setAttribute("tituloPagina", "Panel Administrativo");
     /* ===== VISTA DE IMPRESION: solo el comprobante, sin menu ni botones ===== */
     @page { size: A4; margin: 0; }
 
+    <% if (!esFactura) { %>
+    /* Boleta: papel termico de 80 mm (tickets). La factura sigue en A4. */
+    @page { size: 80mm auto; margin: 3mm; }
+    @media print {
+        .comprobante {
+            max-width: 100% !important;
+            padding: 0 !important;
+            border: none !important;
+            box-shadow: none !important;
+        }
+        .comprobante, .comprobante * {
+            font-size: 11px !important;
+        }
+        .comprobante table { width: 100% !important; }
+    }
+    <% } %>
+
     @media print {
         html, body {
             background: #fff !important;
