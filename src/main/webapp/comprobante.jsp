@@ -115,19 +115,29 @@ request.setAttribute("tituloPagina", "Panel Administrativo");
     @page { size: A4; margin: 0; }
 
     <% if (!esFactura) { %>
-    /* Boleta: papel termico de 80 mm (tickets). La factura sigue en A4. */
+    /* Boleta: ticket de 80 mm. En pantalla no se ve; solo al imprimir. */
     @page { size: 80mm auto; margin: 3mm; }
+    .ticket { display: none; }
     @media print {
-        .comprobante {
-            max-width: 100% !important;
-            padding: 0 !important;
-            border: none !important;
-            box-shadow: none !important;
+        .comprobante { display: none !important; }
+        .ticket {
+            display: block !important;
+            width: 72mm;
+            margin: 0 auto;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 11px;
+            line-height: 1.25;
+            color: #000;
         }
-        .comprobante, .comprobante * {
-            font-size: 11px !important;
+        .ticket .c { text-align: center; }
+        .ticket .r { display: flex; justify-content: space-between; }
+        .ticket .b { font-weight: 700; }
+        .ticket hr { border: 0; border-top: 1px dashed #000; margin: 4px 0; }
+        .ticket .qr {
+            border: 1px dashed #000; height: 60px; margin: 6px auto;
+            width: 60px; display: flex; align-items: center; justify-content: center;
+            font-size: 9px; text-align: center;
         }
-        .comprobante table { width: 100% !important; }
     }
     <% } %>
 
@@ -189,6 +199,51 @@ request.setAttribute("tituloPagina", "Panel Administrativo");
                             <a href="principal.jsp" class="btn btn-secondary ms-2">Volver</a>
                         </div>
                     </div>
+
+                    <% if (!esFactura) { %>
+                    <div class="ticket">
+                        <div class="c b"><%= Empresa.RAZON_SOCIAL %></div>
+                        <div class="c">RUC <%= Empresa.RUC %></div>
+                        <div class="c"><%= Empresa.DIRECCION %></div>
+                        <div class="c">Tel: <%= Empresa.TELEFONO %></div>
+                        <hr>
+                        <div class="c b">BOLETA DE VENTA ELECTR&Oacute;NICA</div>
+                        <div class="c b"><%= v.getNumeroComprobante() %></div>
+                        <div class="c">DEMOSTRACI&Oacute;N - SIN VALIDEZ TRIBUTARIA</div>
+                        <hr>
+                        <div>Fecha: <%= fecha %> <%= hora %></div>
+                        <div>Cajero: <%= Html.escape(comp.getCajero()) %></div>
+                        <div>Cliente: <%= Html.escape(nombreCliente) %></div>
+                        <% if (!"-".equals(docCliente)) { %>
+                        <div>DNI: <%= Html.escape(docCliente) %></div>
+                        <% } %>
+                        <hr>
+                        <% for (BeanComprobante.Linea l : comp.getLineas()) { %>
+                        <div><%= l.getCantidad() %> x <%= String.format("%.2f", l.getPrecio()) %></div>
+                        <div class="r"><span><%= Html.escape(l.getDescripcion()) %></span><span><%= String.format("%.2f", l.getSubtotal()) %></span></div>
+                        <% } %>
+                        <hr>
+                        <div class="r"><span>Op. Gravada</span><span>S/ <%= String.format("%.2f", comp.getOpGravada()) %></span></div>
+                        <div class="r"><span>Op. Exonerada</span><span>S/ <%= String.format("%.2f", comp.getOpExonerada()) %></span></div>
+                        <div class="r"><span>I.G.V. (18%)</span><span>S/ <%= String.format("%.2f", v.getIgv()) %></span></div>
+                        <div class="r b"><span>TOTAL A PAGAR</span><span>S/ <%= String.format("%.2f", v.getTotal()) %></span></div>
+                        <div>SON: <%= NumeroALetras.convertir(v.getTotal()) %></div>
+                        <hr>
+                        <div class="r"><span>Forma de pago</span><span><%= metodoTexto %></span></div>
+                        <% if (v.getReferenciaPago() != null) { %>
+                        <div>Ref: <%= Html.escape(v.getReferenciaPago()) %></div>
+                        <% } %>
+                        <% if (esEfectivo) { %>
+                        <div class="r"><span>Efectivo recibido</span><span>S/ <%= String.format("%.2f", v.getTotal() + v.getVuelto()) %></span></div>
+                        <div class="r"><span>Vuelto</span><span>S/ <%= String.format("%.2f", v.getVuelto()) %></span></div>
+                        <% } %>
+                        <hr>
+                        <div class="qr">QR DE<br>DEMOSTRACI&Oacute;N</div>
+                        <div class="c">Representaci&oacute;n impresa de prueba.</div>
+                        <div class="c">Sistema acad&eacute;mico, sin validez tributaria.</div>
+                        <div class="c">&iexcl;Gracias por su compra!</div>
+                    </div>
+                    <% } %>
 
                     <!-- ===================== COMPROBANTE ===================== -->
                     <div class="comprobante" id="comprobante">
