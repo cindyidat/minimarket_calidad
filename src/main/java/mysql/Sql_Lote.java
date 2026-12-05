@@ -55,7 +55,7 @@ public class Sql_Lote {
         + "fechaVencimiento)"
         + " VALUES(?,?,?,?)";
 
-        // 2. Actualizar stock del producto ← ESTO FALTABA
+        // 2. Actualizar stock del producto
         String sqlStock =
         "UPDATE producto SET stock = stock + ? "
         + "WHERE idProducto = ?";

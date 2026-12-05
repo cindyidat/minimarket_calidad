@@ -119,7 +119,7 @@ public class ServletAgregarDetalle extends HttpServlet {
         item.setCantidad(cantidad);
         item.setPrecio(producto.getPrecioVenta());
         item.setSubtotal(cantidad * producto.getPrecioVenta());
-        item.setTipoIgv(producto.getTipoIgv()); // ← nuevo
+        item.setTipoIgv(producto.getTipoIgv());
 
         carrito.add(item);
 
