@@ -277,6 +277,7 @@ body{
 </head>
 
 <body>
+<main>
 
 <div class="selector-tema" role="group" aria-label="Apariencia">
     <button type="button" data-tema-set="claro" aria-pressed="true"
@@ -302,9 +303,9 @@ body{
             <i class="bi bi-shop"></i>
         </div>
 
-        <h2 class="fw-bold mt-3 mb-1">
+        <h1 class="fw-bold mt-3 mb-1 fs-2">
             Minimarket
-        </h2>
+        </h1>
 
         <p class="mb-0">
             Sistema de Gestión Comercial
@@ -441,6 +442,7 @@ body{
     </div>
 
 </div>
+</main>
 
 <script>
 (function(){
