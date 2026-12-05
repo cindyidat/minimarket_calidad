@@ -3,6 +3,7 @@ package mysql;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.sql.SQLException;
 import java.util.ArrayList;
 
 import bean.BeanProducto;
@@ -34,19 +35,7 @@ public class Sql_Producto {
 
             while (rs.next()) {
 
-                BeanProducto p = new BeanProducto();
-
-                p.setIdProducto(rs.getInt("idProducto"));
-                p.setNombreProducto(rs.getString("nombreProducto"));
-                p.setDescripcion(rs.getString("descripcion"));
-                p.setPrecioCompra(rs.getDouble("precioCompra"));
-                p.setPrecioVenta(rs.getDouble("precioVenta"));
-                p.setStock(rs.getInt("stock"));
-                p.setStockMinimo(rs.getInt("stockMinimo"));
-                p.setIdCategoria(rs.getInt("idCategoria"));
-                p.setNombreCategoria(rs.getString("nombreCategoria"));
-                p.setIdProveedor(rs.getInt("idProveedor"));
-                p.setEstado(rs.getString("estado"));
+                BeanProducto p = mapearProducto(rs);
 
                 lista.add(p);
             }
@@ -84,19 +73,7 @@ public class Sql_Producto {
 
             while (rs.next()) {
 
-                BeanProducto p = new BeanProducto();
-
-                p.setIdProducto(rs.getInt("idProducto"));
-                p.setNombreProducto(rs.getString("nombreProducto"));
-                p.setDescripcion(rs.getString("descripcion"));
-                p.setPrecioCompra(rs.getDouble("precioCompra"));
-                p.setPrecioVenta(rs.getDouble("precioVenta"));
-                p.setStock(rs.getInt("stock"));
-                p.setStockMinimo(rs.getInt("stockMinimo"));
-                p.setIdCategoria(rs.getInt("idCategoria"));
-                p.setNombreCategoria(rs.getString("nombreCategoria"));
-                p.setIdProveedor(rs.getInt("idProveedor"));
-                p.setEstado(rs.getString("estado"));
+                BeanProducto p = mapearProducto(rs);
 
                 lista.add(p);
             }
@@ -133,19 +110,7 @@ public class Sql_Producto {
 
             while(rs.next()){
 
-                BeanProducto p = new BeanProducto();
-
-                p.setIdProducto(rs.getInt("idProducto"));
-                p.setNombreProducto(rs.getString("nombreProducto"));
-                p.setDescripcion(rs.getString("descripcion"));
-                p.setPrecioCompra(rs.getDouble("precioCompra"));
-                p.setPrecioVenta(rs.getDouble("precioVenta"));
-                p.setStock(rs.getInt("stock"));
-                p.setStockMinimo(rs.getInt("stockMinimo"));
-                p.setIdCategoria(rs.getInt("idCategoria"));
-                p.setNombreCategoria(rs.getString("nombreCategoria"));
-                p.setIdProveedor(rs.getInt("idProveedor"));
-                p.setEstado(rs.getString("estado"));
+                BeanProducto p = mapearProducto(rs);
 
                 lista.add(p);
             }
@@ -228,17 +193,7 @@ public class Sql_Producto {
 
             if (rs.next()) {
 
-                p.setIdProducto(rs.getInt("idProducto"));
-                p.setNombreProducto(rs.getString("nombreProducto"));
-                p.setDescripcion(rs.getString("descripcion"));
-                p.setPrecioCompra(rs.getDouble("precioCompra"));
-                p.setPrecioVenta(rs.getDouble("precioVenta"));
-                p.setStock(rs.getInt("stock"));
-                p.setStockMinimo(rs.getInt("stockMinimo"));
-                p.setIdCategoria(rs.getInt("idCategoria"));
-                p.setNombreCategoria(rs.getString("nombreCategoria"));
-                p.setIdProveedor(rs.getInt("idProveedor"));
-                p.setEstado(rs.getString("estado"));
+                p = mapearProducto(rs);
                 p.setTipoIgv(rs.getString("tipoIgv"));
             }
 
@@ -448,19 +403,7 @@ public class Sql_Producto {
 
             while (rs.next()) {
 
-                BeanProducto p = new BeanProducto();
-
-                p.setIdProducto(rs.getInt("idProducto"));
-                p.setNombreProducto(rs.getString("nombreProducto"));
-                p.setDescripcion(rs.getString("descripcion"));
-                p.setPrecioCompra(rs.getDouble("precioCompra"));
-                p.setPrecioVenta(rs.getDouble("precioVenta"));
-                p.setStock(rs.getInt("stock"));
-                p.setStockMinimo(rs.getInt("stockMinimo"));
-                p.setIdCategoria(rs.getInt("idCategoria"));
-                p.setNombreCategoria(rs.getString("nombreCategoria"));
-                p.setIdProveedor(rs.getInt("idProveedor"));
-                p.setEstado(rs.getString("estado"));
+                BeanProducto p = mapearProducto(rs);
 
                 lista.add(p);
             }
@@ -500,18 +443,7 @@ public class Sql_Producto {
 
             while (rs.next()) {
 
-                BeanProducto p = new BeanProducto();
-                p.setIdProducto(rs.getInt("idProducto"));
-                p.setNombreProducto(rs.getString("nombreProducto"));
-                p.setDescripcion(rs.getString("descripcion"));
-                p.setPrecioCompra(rs.getDouble("precioCompra"));
-                p.setPrecioVenta(rs.getDouble("precioVenta"));
-                p.setStock(rs.getInt("stock"));
-                p.setStockMinimo(rs.getInt("stockMinimo"));
-                p.setIdCategoria(rs.getInt("idCategoria"));
-                p.setNombreCategoria(rs.getString("nombreCategoria"));
-                p.setIdProveedor(rs.getInt("idProveedor"));
-                p.setEstado(rs.getString("estado"));
+                BeanProducto p = mapearProducto(rs);
                 lista.add(p);
             }
 
@@ -552,6 +484,27 @@ public class Sql_Producto {
         }
 
         return total;
+    }
+
+    // Convierte la fila actual del ResultSet en un BeanProducto.
+    // Antes este mismo mapeo estaba copiado en cada metodo de listado.
+    private BeanProducto mapearProducto(ResultSet rs) throws SQLException {
+
+        BeanProducto p = new BeanProducto();
+
+        p.setIdProducto(rs.getInt("idProducto"));
+        p.setNombreProducto(rs.getString("nombreProducto"));
+        p.setDescripcion(rs.getString("descripcion"));
+        p.setPrecioCompra(rs.getDouble("precioCompra"));
+        p.setPrecioVenta(rs.getDouble("precioVenta"));
+        p.setStock(rs.getInt("stock"));
+        p.setStockMinimo(rs.getInt("stockMinimo"));
+        p.setIdCategoria(rs.getInt("idCategoria"));
+        p.setNombreCategoria(rs.getString("nombreCategoria"));
+        p.setIdProveedor(rs.getInt("idProveedor"));
+        p.setEstado(rs.getString("estado"));
+
+        return p;
     }
 
 }
