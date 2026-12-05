@@ -52,7 +52,7 @@ request.setAttribute("tituloPagina", "Panel Administrativo");
                                    placeholder="Buscar por usuario...">
                         </div>
                         <div class="col-md-4">
-                            <input type="date" id="filtroFecha" class="form-control">
+                            <input type="date" id="filtroFecha" class="form-control" aria-label="Fecha">
                         </div>
                         <div class="col-md-2">
                             <button class="btn btn-primary w-100" onclick="filtrar()">
