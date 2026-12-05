@@ -36,7 +36,9 @@
 }
 
 /* Titulos que en modo claro son azul oscuro */
+[data-bs-theme="dark"] .header-bienvenida h1,
 [data-bs-theme="dark"] .header-bienvenida h2,
+[data-bs-theme="dark"] .card-resumen h2,
 [data-bs-theme="dark"] .card-resumen h4,
 [data-bs-theme="dark"] .card-dashboard h5,
 [data-bs-theme="dark"] .card-dashboard h6{

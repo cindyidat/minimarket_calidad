@@ -35,10 +35,10 @@ ArrayList<BeanAjusteInventario> historial = sqlAjuste.listarAjustes();
             <div class="card card-resumen" style="border-top: 4px solid #fd7e14;">
                 <div class="card-body">
 
-                    <h4 class="mb-3" style="color:#fd7e14;">
+                    <h2 class="mb-3" style="color:#B45309;">
                         <i class="bi bi-clipboard2-check-fill me-2"></i>
                         Ajuste Manual de Inventario
-                    </h4>
+                    </h2>
 
                     <div class="alert alert-warning d-flex align-items-start" role="alert">
                         <i class="bi bi-exclamation-triangle-fill me-2 mt-1"></i>
@@ -55,10 +55,10 @@ ArrayList<BeanAjusteInventario> historial = sqlAjuste.listarAjustes();
                     <hr>
 
                     <!-- FORMULARIO -->
-                    <h5 class="mb-3">
+                    <h3 class="h5 mb-3">
                         <i class="bi bi-pencil-square me-1"></i>
                         Registrar ajuste
-                    </h5>
+                    </h3>
 
                     <div class="row g-3 mb-4">
 
@@ -140,15 +140,15 @@ ArrayList<BeanAjusteInventario> historial = sqlAjuste.listarAjustes();
                     <hr class="my-4">
 
                     <!-- HISTORIAL -->
-                    <h5 class="mb-3">
+                    <h3 class="h5 mb-3">
                         <i class="bi bi-clock-history me-1"></i>
                         Historial de ajustes
-                    </h5>
+                    </h3>
 
                     <% if (historial.isEmpty()) { %>
                     <p class="text-muted">Aun no se han registrado ajustes de inventario.</p>
                     <% } else { %>
-                    <div class="table-responsive">
+                    <div class="table-responsive" tabindex="0">
                         <table class="table table-bordered table-hover align-middle table-sm">
                             <thead class="table-dark">
                                 <tr>

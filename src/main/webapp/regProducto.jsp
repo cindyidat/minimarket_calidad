@@ -43,7 +43,7 @@ ArrayList<BeanProveedor> proveedores = sqlProv.listarProveedores();
             <div class="card card-resumen">
                 <div class="card-body">
 
-                    <h4 class="mb-3">Registrar Producto</h4>
+                    <h2 class="mb-3">Registrar Producto</h2>
                     <hr>
 
                     <form action="ServletProductoAgregar" method="post">

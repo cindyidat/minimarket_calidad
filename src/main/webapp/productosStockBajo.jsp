@@ -48,10 +48,10 @@ href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.m
 
                 <div class="card-body">
 
-                    <h4 class="mb-3 text-danger">
+                    <h2 class="mb-3 text-danger">
                         <i class="bi bi-exclamation-triangle-fill me-2"></i>
                         Productos con Stock Bajo
-                    </h4>
+                    </h2>
 
                     <% if(lista.size() == 0){ %>
 

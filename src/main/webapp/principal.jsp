@@ -22,7 +22,7 @@ private String tarjetaKpi(String icono, String claseIcono, String colorTexto,
       .append("<div class=\"d-flex align-items-center gap-3 mb-2\">")
       .append("<div class=\"icon-circle ").append(claseIcono).append("\">")
       .append("<i class=\"bi ").append(icono).append("\"></i></div>")
-      .append("<div><h6 class=\"mb-0\">").append(titulo).append("</h6>")
+      .append("<div><h2 class=\"h6 mb-0 fw-bold\" style=\"color:var(--azul);\">").append(titulo).append("</h2>")
       .append("<div class=\"numero ").append(colorTexto).append("\">")
       .append(valor).append("</div></div></div>")
       .append("<div class=\"small text-muted mb-2\">").append(detalle).append("</div>");
@@ -173,7 +173,7 @@ request.setAttribute("tituloPagina", "Panel Administrativo");
                     <div class="card card-dashboard h-100">
                         <div class="card-body">
                             <div class="d-flex justify-content-between align-items-center mb-3">
-                                <h5 class="mb-0">Ventas por mes</h5>
+                                <h3 class="h5 mb-0" style="color:var(--azul);">Ventas por mes</h3>
                                 <span class="small text-muted">A&ntilde;o <%=anioActual%></span>
                             </div>
                             <div style="position:relative; height:280px;">
@@ -186,7 +186,7 @@ request.setAttribute("tituloPagina", "Panel Administrativo");
                 <div class="<%=claseDona%>">
                     <div class="card card-dashboard h-100">
                         <div class="card-body">
-                            <h5 class="mb-3">Estado del inventario</h5>
+                            <h3 class="h5 mb-3" style="color:var(--azul);">Estado del inventario</h3>
                             <div style="position:relative; height:200px;" class="mb-3">
                                 <canvas id="graficoInventario"></canvas>
                             </div>
@@ -220,7 +220,7 @@ request.setAttribute("tituloPagina", "Panel Administrativo");
                     <div class="card card-dashboard h-100">
                         <div class="card-body">
                             <div class="d-flex justify-content-between align-items-center mb-3">
-                                <h5 class="mb-0">Actividad reciente</h5>
+                                <h3 class="h5 mb-0" style="color:var(--azul);">Actividad reciente</h3>
                                 <% if (esAdminOJefe) { %>
                                 <a href="reporteVentas.jsp" class="small fw-semibold text-decoration-none"
                                    style="color:var(--azul);">Ver todas &rarr;</a>
@@ -260,7 +260,7 @@ request.setAttribute("tituloPagina", "Panel Administrativo");
                 <div class="col-lg-5">
                     <div class="card card-dashboard h-100">
                         <div class="card-body">
-                            <h5 class="mb-3">Accesos y alertas</h5>
+                            <h3 class="h5 mb-3" style="color:var(--azul);">Accesos y alertas</h3>
 
                             <div class="list-group list-group-flush">
 

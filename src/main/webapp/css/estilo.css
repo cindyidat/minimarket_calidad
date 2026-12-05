@@ -368,6 +368,7 @@ button:focus-visible,
 
 .header-bienvenida{ margin-bottom:6px; }
 
+.header-bienvenida h1,
 .header-bienvenida h2{
     font-weight:800;
     color:var(--azul);
@@ -539,6 +540,7 @@ button:focus-visible,
     background:var(--blanco);
 }
 
+.card-resumen h2,
 .card-resumen h4{
     color:var(--azul);
     font-weight:800;
@@ -602,6 +604,7 @@ button:focus-visible,
     .p-4{ padding:1rem !important; }
     .p-5{ padding:1.25rem !important; }
 
+    .header-bienvenida h1,
     .header-bienvenida h2{ font-size:1.35rem; }
     .numero{ font-size:24px; }
 

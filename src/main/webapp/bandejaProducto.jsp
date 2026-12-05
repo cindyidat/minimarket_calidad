@@ -55,7 +55,7 @@ request.setAttribute("tituloPagina", "Panel Administrativo");
                 <div class="card-body">
 
                     <div class="d-flex justify-content-between align-items-center mb-3">
-                        <h4 class="mb-0">Gestión de Productos</h4>
+                        <h2 class="mb-0">Gestión de Productos</h2>
                         <a href="regProducto.jsp" class="btn btn-success">
                             <i class="bi bi-plus-circle-fill me-1"></i>
                             Nuevo Producto

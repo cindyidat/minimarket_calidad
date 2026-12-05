@@ -108,7 +108,7 @@ request.setAttribute("tituloPagina", "Panel Administrativo");
             <div class="card card-resumen">
                 <div class="card-body">
 
-                    <h4 class="mb-1">Registro de Venta</h4>
+                    <h2 class="mb-1">Registro de Venta</h2>
                     <p class="text-muted small mb-4">Agrega los productos, completa los datos del comprobante y confirma el cobro.</p>
 
                     <!-- 1. AGREGAR PRODUCTO -->

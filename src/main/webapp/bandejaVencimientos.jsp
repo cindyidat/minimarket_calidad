@@ -35,10 +35,10 @@ request.setAttribute("tituloPagina", "Panel Administrativo");
                 <div class="card-body">
 
                     <div class="d-flex justify-content-between align-items-center mb-3">
-                        <h4 class="mb-0 text-warning">
+                        <h2 class="mb-0 text-warning">
                             <i class="bi bi-clock-history me-2"></i>
                             Productos Próximos a Vencer
-                        </h4>
+                        </h2>
                     </div>
 
                     <div class="alert alert-warning d-flex align-items-center" role="alert">

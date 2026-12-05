@@ -68,9 +68,9 @@ request.setAttribute("tituloPagina", "Contrato del Trabajador");
             <div class="card card-resumen mb-4">
                 <div class="card-body">
 
-                    <h4 class="mb-0">
+                    <h2 class="mb-0">
                         Contrato de <%=Html.escape(u.getNombre())%>
-                    </h4>
+                    </h2>
                     <div class="text-muted mb-3">
                         Usuario: <%=u.getUsuario()%> | Rol: <%=nombreRol%>
                     </div>
@@ -94,9 +94,9 @@ request.setAttribute("tituloPagina", "Contrato del Trabajador");
 
                     <% } %>
 
-                    <h5 class="mt-4">
+                    <h3 class="h5 mt-4">
                         <%= (vigente != null) ? "Registrar Nuevo Contrato (renovacion / cambio)" : "Registrar Primer Contrato" %>
-                    </h5>
+                    </h3>
 
                     <form action="ServletContratoRegistrar" method="post">
 
@@ -143,7 +143,7 @@ request.setAttribute("tituloPagina", "Contrato del Trabajador");
             <div class="card card-resumen">
                 <div class="card-body">
 
-                    <h5 class="mb-3">Historial de Contratos</h5>
+                    <h3 class="h5 mb-3">Historial de Contratos</h3>
 
                     <div class="table-responsive">
                         <table class="table table-bordered table-hover align-middle">

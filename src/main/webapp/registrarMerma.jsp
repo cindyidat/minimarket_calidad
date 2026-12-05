@@ -39,10 +39,10 @@ href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.m
 
                 <div class="card-body">
 
-                    <h4 class="mb-3 text-danger">
+                    <h2 class="mb-3 text-danger">
                         <i class="bi bi-exclamation-triangle-fill me-2"></i>
                         Registrar Merma
-                    </h4>
+                    </h2>
 
                     <div class="alert alert-danger d-flex align-items-center" role="alert">
                         <i class="bi bi-info-circle-fill me-2"></i>

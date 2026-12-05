@@ -45,7 +45,7 @@ String[][] opciones = {
     {"Administraci&oacute;n", "bandejaAuditoria.jsp",     "auditoria",     "bi-shield-check",      "Auditor&iacute;a",            ""}
 };
 %>
-<div class="col-md-2 sidebar">
+<div class="col-md-2 sidebar" role="complementary" aria-label="Menu lateral">
 
     <div class="d-flex align-items-center justify-content-between menu-cabecera">
 

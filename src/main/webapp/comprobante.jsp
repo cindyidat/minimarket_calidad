@@ -185,7 +185,7 @@ request.setAttribute("tituloPagina", "Panel Administrativo");
                 <div class="card-body">
 
                     <div class="d-flex justify-content-between align-items-center flex-wrap mb-3 gap-2 no-imprimir">
-                        <h4 class="mb-0"><%= v.getNombreTipoComprobante() %> emitida</h4>
+                        <h2 class="mb-0"><%= v.getNombreTipoComprobante() %> emitida</h2>
                         <div>
                             <button type="button" class="btn btn-warning fw-bold" onclick="window.print()">
                                 <i class="bi bi-printer-fill"></i> Imprimir <%= esFactura ? "factura" : "boleta" %>

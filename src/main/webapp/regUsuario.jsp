@@ -41,7 +41,7 @@ request.setAttribute("tituloPagina", "Panel Administrativo");
 
                 <div class="card-body">
 
-                    <h4 class="mb-3">Registrar Trabajador</h4>
+                    <h2 class="mb-3">Registrar Trabajador</h2>
                     <hr>
 
                     <form action="ServletUsuarioAgregar" method="post">

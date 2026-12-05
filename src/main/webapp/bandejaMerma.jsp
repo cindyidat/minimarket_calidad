@@ -35,10 +35,10 @@ request.setAttribute("tituloPagina", "Panel Administrativo");
                 <div class="card-body">
 
                     <div class="d-flex justify-content-between align-items-center mb-3">
-                        <h4 class="mb-0 text-danger">
+                        <h2 class="mb-0 text-danger">
                             <i class="bi bi-trash-fill me-2"></i>
                             Gestión de Mermas
-                        </h4>
+                        </h2>
                         <a href="registrarMerma.jsp" class="btn btn-danger">
                             <i class="bi bi-plus-circle-fill me-1"></i>
                             Nueva Merma

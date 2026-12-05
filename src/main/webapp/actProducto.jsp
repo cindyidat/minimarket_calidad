@@ -42,7 +42,7 @@ request.setAttribute("tituloPagina", "Editar Producto");
                 <div class="card-body">
 
                     <div class="d-flex justify-content-between align-items-center mb-3">
-                        <h4 class="mb-0">Editar Producto</h4>
+                        <h2 class="mb-0">Editar Producto</h2>
                     </div>
 
                     <hr>

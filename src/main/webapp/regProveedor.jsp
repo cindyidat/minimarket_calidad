@@ -34,7 +34,7 @@ request.setAttribute("tituloPagina", "Panel Administrativo");
 
                 <div class="card-body">
 
-                    <h4 class="mb-3">Registrar Proveedor</h4>
+                    <h2 class="mb-3">Registrar Proveedor</h2>
                     <hr>
 
                     <form action="ServletProveedorAgregar" method="post">

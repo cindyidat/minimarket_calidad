@@ -37,7 +37,7 @@ href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.m
 
                 <div class="card-body">
 
-                    <h4 class="mb-3">Registrar Lote</h4>
+                    <h2 class="mb-3">Registrar Lote</h2>
                     <hr>
 
                     <form action="ServletLote"

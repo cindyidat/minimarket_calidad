@@ -51,14 +51,14 @@ request.setAttribute("badgePorVencer", porVencer);
 <%-- Menu lateral: se arma segun el rol (ver menu.jsp) --%>
 <jsp:include page="menu.jsp" />
 
-<div class="col-md-10 p-4 contenido-principal">
+<div class="col-md-10 p-4 contenido-principal" role="main">
 
     <div class="d-flex justify-content-between align-items-center header-bienvenida">
 
         <div>
-            <h2>
+            <h1>
                 <%= tituloPagina %>
-            </h2>
+            </h1>
             <div class="subtitulo">
                 <%= subtituloPagina %>
             </div>

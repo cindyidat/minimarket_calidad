@@ -56,9 +56,9 @@ href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.m
 
                     <div class="d-flex justify-content-between align-items-center mb-3">
 
-                        <h4 class="mb-0">
+                        <h2 class="mb-0">
                             Gestión de Lotes
-                        </h4>
+                        </h2>
 
                         <a href="registrarLote.jsp"
                            class="btn btn-success">
