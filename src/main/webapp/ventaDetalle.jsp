@@ -189,7 +189,15 @@ request.setAttribute("tituloPagina", "Panel Administrativo");
                                             <td class="text-end">S/ <%=String.format("%.2f", c.getPrecio())%></td>
                                             <td class="text-end fw-semibold">S/ <%=String.format("%.2f", c.getSubtotal())%></td>
                                             <td class="text-center pe-3">
-                                                <form action="ServletQuitarDetalle" method="post" class="m-0">
+                                                <button type="button"
+                                                        class="btn btn-sm btn-outline-primary me-1 btn-editar-linea"
+                                                        title="Editar cantidad"
+                                                        data-indice="<%=i%>"
+                                                        data-nombre="<%=Html.escape(c.getNombreProducto())%>"
+                                                        data-cantidad="<%=c.getCantidad()%>">
+                                                    <i class="bi bi-pencil"></i>
+                                                </button>
+                                                <form action="ServletQuitarDetalle" method="post" class="m-0 d-inline-block">
                                                     <input type="hidden" name="indice" value="<%=i%>">
                                                     <button type="submit" class="btn btn-sm btn-outline-danger" title="Quitar producto">
                                                         <i class="bi bi-trash"></i>
@@ -379,6 +387,11 @@ request.setAttribute("tituloPagina", "Panel Administrativo");
         </div>
     </div>
 
+<form id="formEditarDetalle" action="ServletEditarDetalle" method="post" class="d-none">
+    <input type="hidden" name="indice" id="editIndice">
+    <input type="hidden" name="cantidad" id="editCantidad">
+</form>
+
 <script src="js/autocompleteProducto.js"></script>
 <script>
     initAutocompleteProducto({
@@ -491,6 +504,37 @@ request.setAttribute("tituloPagina", "Panel Administrativo");
             calcularVuelto(input.value);
         }
     }
+
+        // Editar la cantidad de una linea del carrito (SweetAlert2)
+    document.querySelectorAll(".btn-editar-linea").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+            var indice   = this.getAttribute("data-indice");
+            var nombre   = this.getAttribute("data-nombre");
+            var cantidad = this.getAttribute("data-cantidad");
+
+            Swal.fire({
+                title: "Editar cantidad",
+                text: nombre,
+                input: "number",
+                inputValue: cantidad,
+                inputAttributes: { min: 1, step: 1 },
+                showCancelButton: true,
+                confirmButtonText: "Guardar",
+                cancelButtonText: "Cancelar",
+                inputValidator: function (valor) {
+                    if (!valor || !/^[0-9]+$/.test(valor) || parseInt(valor, 10) < 1) {
+                        return "Ingrese un numero entero mayor o igual a 1.";
+                    }
+                }
+            }).then(function (r) {
+                if (r.isConfirmed) {
+                    document.getElementById("editIndice").value = indice;
+                    document.getElementById("editCantidad").value = r.value;
+                    document.getElementById("formEditarDetalle").submit();
+                }
+            });
+        });
+    });
 
     function calcularVuelto(monto) {
         let total   = parseFloat(document.getElementById("totalHidden").value);
