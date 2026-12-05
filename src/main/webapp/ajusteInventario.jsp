@@ -63,7 +63,7 @@ ArrayList<BeanAjusteInventario> historial = sqlAjuste.listarAjustes();
                     <div class="row g-3 mb-4">
 
                         <div class="col-md-3 position-relative">
-                            <label class="form-label">Producto</label>
+                            <label class="form-label" for="buscarProducto">Producto</label>
                             <input type="text"
                                    id="buscarProducto"
                                    class="form-control"
@@ -77,21 +77,21 @@ ArrayList<BeanAjusteInventario> historial = sqlAjuste.listarAjustes();
                         </div>
 
                         <div class="col-md-3">
-                            <label class="form-label">Lote</label>
+                            <label class="form-label" for="cmbLote">Lote</label>
                             <select id="cmbLote" class="form-select" disabled onchange="seleccionarLote()">
                                 <option value="">Selecciona un producto primero...</option>
                             </select>
                         </div>
 
                         <div class="col-md-2">
-                            <label class="form-label">Stock en sistema (lote)</label>
+                            <label class="form-label" for="stockSistemaVista">Stock en sistema (lote)</label>
                             <input type="number" id="stockSistemaVista"
                                    class="form-control bg-light" readonly
                                    placeholder="--">
                         </div>
 
                         <div class="col-md-2">
-                            <label class="form-label">Conteo fisico</label>
+                            <label class="form-label" for="stockFisicoInput">Conteo fisico</label>
                             <input type="number" id="stockFisicoInput"
                                    class="form-control" min="0"
                                    placeholder="Unidades contadas"
@@ -99,14 +99,14 @@ ArrayList<BeanAjusteInventario> historial = sqlAjuste.listarAjustes();
                         </div>
 
                         <div class="col-md-2">
-                            <label class="form-label">Diferencia</label>
+                            <label class="form-label" for="diferenciaVista">Diferencia</label>
                             <input type="text" id="diferenciaVista"
                                    class="form-control bg-light fw-bold" readonly
                                    placeholder="--">
                         </div>
 
                         <div class="col-md-6">
-                            <label class="form-label">Motivo del ajuste</label>
+                            <label class="form-label" for="cmbMotivo">Motivo del ajuste</label>
                             <select id="cmbMotivo" class="form-select">
                                 <option value="Robo o hurto">Robo / Hurto</option>
                                 <option value="Error en recepcion de mercaderia">Error en recepcion de mercaderia</option>

@@ -31,7 +31,7 @@ public class ServletMerma extends HttpServlet {
     protected void doPost(HttpServletRequest request,
             HttpServletResponse response)
             throws ServletException, IOException {
-        request.setCharacterEncoding("UTF-8");
+        request.setCharacterEncoding("ISO-8859-1");
 
         String motivo =
                 request.getParameter("txtMotivo");

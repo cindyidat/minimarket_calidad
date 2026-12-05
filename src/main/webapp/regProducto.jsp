@@ -51,24 +51,24 @@ ArrayList<BeanProveedor> proveedores = sqlProv.listarProveedores();
                         <div class="row">
 
                             <div class="col-md-6 mb-3">
-                                <label class="form-label">Nombre</label>
-                                <input type="text"
+                                <label class="form-label" for="txtNombre">Nombre</label>
+                                <input id="txtNombre" type="text"
                                        name="txtNombre"
                                        class="form-control"
                                        required>
                             </div>
 
                             <div class="col-md-6 mb-3">
-                                <label class="form-label">Descripcion</label>
-                                <input type="text"
+                                <label class="form-label" for="txtDescripcion">Descripcion</label>
+                                <input id="txtDescripcion" type="text"
                                        name="txtDescripcion"
                                        class="form-control"
                                        required>
                             </div>
 
                             <div class="col-md-3 mb-3">
-                                <label class="form-label">Precio Compra</label>
-                                <input type="number"
+                                <label class="form-label" for="txtPrecioCompra">Precio Compra</label>
+                                <input id="txtPrecioCompra" type="number"
                                        step="0.01"
                                        name="txtPrecioCompra"
                                        class="form-control"
@@ -76,8 +76,8 @@ ArrayList<BeanProveedor> proveedores = sqlProv.listarProveedores();
                             </div>
 
                             <div class="col-md-3 mb-3">
-                                <label class="form-label">Precio Venta</label>
-                                <input type="number"
+                                <label class="form-label" for="txtPrecioVenta">Precio Venta</label>
+                                <input id="txtPrecioVenta" type="number"
                                        step="0.01"
                                        name="txtPrecioVenta"
                                        class="form-control"
@@ -85,24 +85,24 @@ ArrayList<BeanProveedor> proveedores = sqlProv.listarProveedores();
                             </div>
 
                             <div class="col-md-3 mb-3">
-                                <label class="form-label">Stock</label>
-                                <input type="number"
+                                <label class="form-label" for="txtStock">Stock</label>
+                                <input id="txtStock" type="number"
                                        name="txtStock"
                                        class="form-control"
                                        required>
                             </div>
 
                             <div class="col-md-3 mb-3">
-                                <label class="form-label">Stock Minimo</label>
-                                <input type="number"
+                                <label class="form-label" for="txtStockMinimo">Stock Minimo</label>
+                                <input id="txtStockMinimo" type="number"
                                        name="txtStockMinimo"
                                        class="form-control"
                                        required>
                             </div>
 
                             <div class="col-md-6 mb-3">
-                                <label class="form-label">Categoria</label>
-                                <select name="cmbCategoria" class="form-select" required>
+                                <label class="form-label" for="cmbCategoria">Categoria</label>
+                                <select id="cmbCategoria" name="cmbCategoria" class="form-select" required>
                                     <option value="">-- Seleccione --</option>
                                     <% for(BeanCategoria c : categorias){ %>
                                     <option value="<%=c.getIdCategoria()%>">
@@ -113,8 +113,8 @@ ArrayList<BeanProveedor> proveedores = sqlProv.listarProveedores();
                             </div>
 
                             <div class="col-md-6 mb-3">
-                                <label class="form-label">Proveedor</label>
-                                <select name="cmbProveedor" class="form-select" required>
+                                <label class="form-label" for="cmbProveedor">Proveedor</label>
+                                <select id="cmbProveedor" name="cmbProveedor" class="form-select" required>
                                     <option value="">-- Seleccione --</option>
                                     <% for(BeanProveedor p : proveedores){ %>
                                     <option value="<%=p.getIdProveedor()%>">

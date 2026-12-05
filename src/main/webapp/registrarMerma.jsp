@@ -1,6 +1,6 @@
 <%@ page language="java"
-contentType="text/html; charset=UTF-8"
-pageEncoding="UTF-8"%>
+contentType="text/html; charset=ISO-8859-1"
+pageEncoding="ISO-8859-1"%>
 
 <%
 request.setAttribute("paginaActiva", "mermas");
@@ -12,7 +12,7 @@ request.setAttribute("tituloPagina", "Panel Administrativo");
 <head>
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<meta charset="UTF-8">
+<meta charset="ISO-8859-1">
 
 <title>Registrar Merma</title>
 
@@ -47,9 +47,9 @@ href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.m
                     <div class="alert alert-danger d-flex align-items-center" role="alert">
                         <i class="bi bi-info-circle-fill me-2"></i>
                         <div>
-                            Esta acci√≥n registra una <strong>p√©rdida de inventario</strong>
-                            (producto vencido, da√±ado o no apto para la venta).
-                            El stock se descontar√° de forma permanente.
+                            Esta acciÛn registra una <strong>pÈrdida de inventario</strong>
+                            (producto vencido, daÒado o no apto para la venta).
+                            El stock se descontar· de forma permanente.
                         </div>
                     </div>
 
@@ -61,7 +61,7 @@ href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.m
                         <div class="row">
 
                             <div class="col-md-6 mb-3 position-relative">
-                                <label class="form-label">Producto</label>
+                                <label class="form-label" for="buscarProducto">Producto</label>
 
                                 <input type="text"
                                        id="buscarProducto"
@@ -82,8 +82,8 @@ href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.m
                             </div>
 
                             <div class="col-md-6 mb-3">
-                                <label class="form-label">Cantidad</label>
-                                <input type="number"
+                                <label class="form-label" for="txtCantidad">Cantidad</label>
+                                <input id="txtCantidad" type="number"
                                        name="txtCantidad"
                                        min="1"
                                        class="form-control"
@@ -91,7 +91,7 @@ href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.m
                             </div>
 
                             <div class="col-md-6 mb-3">
-                                <label class="form-label">Motivo</label>
+                                <label class="form-label" for="cmbMotivo">Motivo</label>
                                 <select name="txtMotivo"
                                         id="cmbMotivo"
                                         class="form-select"
@@ -100,21 +100,21 @@ href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.m
                                         Selecciona un motivo...
                                     </option>
                                     <option value="Vencido">Vencido</option>
-                                    <option value="Da√±ado">Da√±ado</option>
+                                    <option value="DaÒado">DaÒado</option>
                                     <option value="Robo">Robo</option>
                                     <option value="Faltante sin explicacion">
-                                        Faltante sin explicaci√≥n
+                                        Faltante sin explicaciÛn
                                     </option>
                                 </select>
                                 <small class="text-muted">
-                                    "Robo" y "Faltante sin explicaci√≥n" requieren
-                                    autorizaci√≥n del Jefe de Inventario.
+                                    "Robo" y "Faltante sin explicaciÛn" requieren
+                                    autorizaciÛn del Jefe de Inventario.
                                 </small>
                             </div>
 
                             <div class="col-md-6 mb-3">
-                                <label class="form-label">Fecha</label>
-                                <input type="date"
+                                <label class="form-label" for="txtFecha">Fecha</label>
+                                <input id="txtFecha" type="date"
                                        name="txtFecha"
                                        class="form-control"
                                        required>
@@ -124,7 +124,7 @@ href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.m
 
                         <button type="submit"
                                 class="btn btn-danger"
-                                onclick="return confirm('¬øConfirma el registro de esta merma? Esta acci√≥n no se puede deshacer.');">
+                                onclick="return confirm('øConfirma el registro de esta merma? Esta acciÛn no se puede deshacer.');">
                             <i class="bi bi-trash-fill me-1"></i>
                             Guardar
                         </button>

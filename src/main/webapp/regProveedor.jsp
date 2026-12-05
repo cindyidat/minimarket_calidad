@@ -40,32 +40,32 @@ request.setAttribute("tituloPagina", "Panel Administrativo");
                     <form action="ServletProveedorAgregar" method="post">
 
                         <div class="mb-3">
-                            <label>Razon Social</label>
-                            <input type="text"
+                            <label for="txtRazonSocial">Razon Social</label>
+                            <input id="txtRazonSocial" type="text"
                                    name="txtRazonSocial"
                                    class="form-control"
                                    required>
                         </div>
 
                         <div class="mb-3">
-                            <label>RUC</label>
-                            <input type="text"
+                            <label for="txtRuc">RUC</label>
+                            <input id="txtRuc" type="text"
                                    name="txtRuc"
                                    class="form-control"
                                    required>
                         </div>
 
                         <div class="mb-3">
-                            <label>Direccion</label>
-                            <input type="text"
+                            <label for="txtDireccion">Direccion</label>
+                            <input id="txtDireccion" type="text"
                                    name="txtDireccion"
                                    class="form-control"
                                    required>
                         </div>
 
                         <div class="mb-3">
-                            <label>Telefono</label>
-                            <input type="text"
+                            <label for="txtTelefono">Telefono</label>
+                            <input id="txtTelefono" type="text"
                                    name="txtTelefono"
                                    class="form-control"
                                    required>

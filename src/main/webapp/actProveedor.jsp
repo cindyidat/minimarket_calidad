@@ -53,16 +53,16 @@ request.setAttribute("tituloPagina", "Editar Proveedor");
                         <input type="hidden" name="txtId" value="<%=p.getIdProveedor()%>">
 
                         <div class="mb-3">
-                            <label class="form-label">Razon Social</label>
-                            <input type="text" name="txtRazonSocial"
+                            <label class="form-label" for="txtRazonSocial">Razon Social</label>
+                            <input id="txtRazonSocial" type="text" name="txtRazonSocial"
                                    value="<%=p.getRazonSocial()%>"
                                    class="form-control"
                                    required>
                         </div>
 
                         <div class="mb-3">
-                            <label class="form-label">RUC</label>
-                            <input type="text" name="txtRuc"
+                            <label class="form-label" for="txtRuc">RUC</label>
+                            <input id="txtRuc" type="text" name="txtRuc"
                                    value="<%=p.getRuc()%>"
                                    class="form-control"
                                    maxlength="11"
@@ -70,16 +70,16 @@ request.setAttribute("tituloPagina", "Editar Proveedor");
                         </div>
 
                         <div class="mb-3">
-                            <label class="form-label">Direccion</label>
-                            <input type="text" name="txtDireccion"
+                            <label class="form-label" for="txtDireccion">Direccion</label>
+                            <input id="txtDireccion" type="text" name="txtDireccion"
                                    value="<%=p.getDireccion()%>"
                                    class="form-control"
                                    required>
                         </div>
 
                         <div class="mb-3">
-                            <label class="form-label">Telefono</label>
-                            <input type="text" name="txtTelefono"
+                            <label class="form-label" for="txtTelefono">Telefono</label>
+                            <input id="txtTelefono" type="text" name="txtTelefono"
                                    value="<%=p.getTelefono()%>"
                                    class="form-control"
                                    required>

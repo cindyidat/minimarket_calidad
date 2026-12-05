@@ -118,7 +118,7 @@ request.setAttribute("tituloPagina", "Panel Administrativo");
                             <form action="ServletAgregarDetalle" method="post">
                                 <div class="row g-3 align-items-end">
                                     <div class="col-md-7 position-relative">
-                                        <label class="form-label small fw-semibold">Producto</label>
+                                        <label class="form-label small fw-semibold" for="buscarProducto">Producto</label>
                                         <div class="input-group">
                                             <span class="input-group-text"><i class="bi bi-search"></i></span>
                                             <input type="text"
@@ -135,7 +135,7 @@ request.setAttribute("tituloPagina", "Panel Administrativo");
                                         </div>
                                     </div>
                                     <div class="col-md-2">
-                                        <label class="form-label small fw-semibold">Cantidad</label>
+                                        <label class="form-label small fw-semibold" for="txtCantidad">Cantidad</label>
                                         <input type="number"
                                                min="1"
                                                step="1"
@@ -288,7 +288,7 @@ request.setAttribute("tituloPagina", "Panel Administrativo");
                                     <!-- Monto entregado y vuelto (solo efectivo) -->
                                     <div id="divEfectivo" class="row g-3 align-items-end mb-3">
                                         <div class="col-md-6">
-                                            <label class="form-label small fw-semibold">Monto entregado</label>
+                                            <label class="form-label small fw-semibold" for="montoEntrega">Monto entregado</label>
                                             <div class="input-group">
                                                 <span class="input-group-text">S/</span>
                                                 <input type="number"
@@ -310,19 +310,19 @@ request.setAttribute("tituloPagina", "Panel Administrativo");
                                     <!-- Referencia del pago electronico (tarjeta o Yape/Plin) -->
                                     <div id="divReferencia" class="row g-3 mb-3" style="display:none">
                                         <div class="col-md-4" id="colUltimos4" style="display:none">
-                                            <label class="form-label small fw-semibold">&Uacute;ltimos 4 d&iacute;gitos</label>
+                                            <label class="form-label small fw-semibold" for="txtUltimos4">&Uacute;ltimos 4 d&iacute;gitos</label>
                                             <input type="text" name="txtUltimos4" id="txtUltimos4"
                                                    class="form-control" maxlength="4" inputmode="numeric"
                                                    placeholder="1234" autocomplete="off">
                                         </div>
                                         <div class="col-md-4" id="colAutorizacion" style="display:none">
-                                            <label class="form-label small fw-semibold">C&oacute;digo de autorizaci&oacute;n</label>
+                                            <label class="form-label small fw-semibold" for="txtAutorizacion">C&oacute;digo de autorizaci&oacute;n</label>
                                             <input type="text" name="txtAutorizacion" id="txtAutorizacion"
                                                    class="form-control" maxlength="6"
                                                    placeholder="Del voucher" autocomplete="off">
                                         </div>
                                         <div class="col-md-6" id="colOperacion" style="display:none">
-                                            <label class="form-label small fw-semibold">C&oacute;digo de operaci&oacute;n</label>
+                                            <label class="form-label small fw-semibold" for="txtOperacion">C&oacute;digo de operaci&oacute;n</label>
                                             <input type="text" name="txtOperacion" id="txtOperacion"
                                                    class="form-control" maxlength="20"
                                                    placeholder="C&oacute;digo de la app" autocomplete="off">

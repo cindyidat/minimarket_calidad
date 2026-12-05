@@ -60,16 +60,16 @@ request.setAttribute("tituloPagina", "Editar Trabajador");
                         <div class="row">
 
                             <div class="col-md-6 mb-3">
-                                <label class="form-label">Nombre</label>
-                                <input type="text" name="txtNombre"
+                                <label class="form-label" for="txtNombre">Nombre</label>
+                                <input id="txtNombre" type="text" name="txtNombre"
                                        value="<%=u.getNombre()%>"
                                        class="form-control"
                                        required>
                             </div>
 
                             <div class="col-md-6 mb-3">
-                                <label class="form-label">DNI</label>
-                                <input type="text" name="txtDni"
+                                <label class="form-label" for="txtDni">DNI</label>
+                                <input id="txtDni" type="text" name="txtDni"
                                        value="<%=u.getDni()%>"
                                        class="form-control"
                                        maxlength="8"
@@ -77,36 +77,36 @@ request.setAttribute("tituloPagina", "Editar Trabajador");
                             </div>
 
                             <div class="col-md-6 mb-3">
-                                <label class="form-label">Usuario</label>
-                                <input type="text" name="txtUsuario"
+                                <label class="form-label" for="txtUsuario">Usuario</label>
+                                <input id="txtUsuario" type="text" name="txtUsuario"
                                        value="<%=u.getUsuario()%>"
                                        class="form-control"
                                        required>
                             </div>
 
                             <div class="col-md-6 mb-3">
-                                <label class="form-label">Nueva Contraseña <small class="text-muted">(dejar vacio para no cambiar)</small></label>
-                                <input type="password" name="txtClave"
+                                <label class="form-label" for="txtClave">Nueva Contraseña <small class="text-muted">(dejar vacio para no cambiar)</small></label>
+                                <input id="txtClave" type="password" name="txtClave"
                                        class="form-control"
                                        placeholder="Nueva contraseña">
                             </div>
                             <div class="col-md-6 mb-3">
-                                <label class="form-label">Teléfono</label>
-                                <input type="text" name="txtTelefono"
+                                <label class="form-label" for="txtTelefono">Teléfono</label>
+                                <input id="txtTelefono" type="text" name="txtTelefono"
                                        value="<%=u.getTelefono()%>"
                                        class="form-control">
                             </div>
 
                             <div class="col-md-6 mb-3">
-                                <label class="form-label">Correo</label>
-                                <input type="email" name="txtCorreo"
+                                <label class="form-label" for="txtCorreo">Correo</label>
+                                <input id="txtCorreo" type="email" name="txtCorreo"
                                        value="<%=u.getCorreo()%>"
                                        class="form-control">
                             </div>
 
                             <div class="col-md-6 mb-3">
-                                <label class="form-label">Rol</label>
-                                <select name="cmbRol" class="form-select" required>
+                                <label class="form-label" for="cmbRol">Rol</label>
+                                <select id="cmbRol" name="cmbRol" class="form-select" required>
                                     <% for(BeanRol r : listaRoles){ %>
                                         <option value="<%=r.getIdRol()%>"
                                         <%= (r.getIdRol() == u.getIdRol()) ? "selected" : "" %>>
@@ -117,8 +117,8 @@ request.setAttribute("tituloPagina", "Editar Trabajador");
                             </div>
 
                             <div class="col-md-6 mb-3">
-                                <label class="form-label">Estado</label>
-                                <select name="cmbEstado" class="form-select">
+                                <label class="form-label" for="cmbEstado">Estado</label>
+                                <select id="cmbEstado" name="cmbEstado" class="form-select">
                                     <option value="ACTIVO"
                                     <%= u.getEstado().equals("ACTIVO") ? "selected" : "" %>>
                                     ACTIVO

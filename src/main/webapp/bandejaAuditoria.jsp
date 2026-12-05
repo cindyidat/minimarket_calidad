@@ -48,7 +48,7 @@ request.setAttribute("tituloPagina", "Panel Administrativo");
 
                     <div class="row mb-3">
                         <div class="col-md-4">
-                            <input type="text" id="filtroUsuario" class="form-control"
+                            <input aria-label="Buscar por usuario..." type="text" id="filtroUsuario" class="form-control"
                                    placeholder="Buscar por usuario...">
                         </div>
                         <div class="col-md-4">

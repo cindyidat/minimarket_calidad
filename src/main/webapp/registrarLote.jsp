@@ -46,7 +46,7 @@ href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.m
                         <div class="row">
 
                             <div class="col-md-6 mb-3 position-relative">
-                                <label class="form-label">Producto</label>
+                                <label class="form-label" for="buscarProducto">Producto</label>
 
                                 <input type="text"
                                        id="buscarProducto"
@@ -67,8 +67,8 @@ href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.m
                             </div>
 
                             <div class="col-md-6 mb-3">
-                                <label class="form-label">Cantidad</label>
-                                <input type="number"
+                                <label class="form-label" for="txtCantidad">Cantidad</label>
+                                <input id="txtCantidad" type="number"
                                        name="txtCantidad"
                                        min="1"
                                        class="form-control"
@@ -76,16 +76,16 @@ href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.m
                             </div>
 
                             <div class="col-md-6 mb-3">
-                                <label class="form-label">Fecha Ingreso</label>
-                                <input type="date"
+                                <label class="form-label" for="txtFechaIngreso">Fecha Ingreso</label>
+                                <input id="txtFechaIngreso" type="date"
                                        name="txtFechaIngreso"
                                        class="form-control"
                                        required>
                             </div>
 
                             <div class="col-md-6 mb-3">
-                                <label class="form-label">Fecha Vencimiento</label>
-                                <input type="date"
+                                <label class="form-label" for="txtFechaVencimiento">Fecha Vencimiento</label>
+                                <input id="txtFechaVencimiento" type="date"
                                        name="txtFechaVencimiento"
                                        class="form-control"
                                        required>

@@ -49,16 +49,16 @@ request.setAttribute("tituloPagina", "Panel Administrativo");
                         <div class="row">
 
                             <div class="col-md-6 mb-3">
-                                <label>Nombre</label>
-                                <input type="text"
+                                <label for="txtNombre">Nombre</label>
+                                <input id="txtNombre" type="text"
                                        name="txtNombre"
                                        class="form-control"
                                        required>
                             </div>
 
                             <div class="col-md-6 mb-3">
-                                <label>DNI</label>
-                                <input type="text"
+                                <label for="txtDni">DNI</label>
+                                <input id="txtDni" type="text"
                                        name="txtDni"
                                        class="form-control"
                                        maxlength="8"
@@ -66,38 +66,38 @@ request.setAttribute("tituloPagina", "Panel Administrativo");
                             </div>
 
                             <div class="col-md-6 mb-3">
-                                <label>Usuario</label>
-                                <input type="text"
+                                <label for="txtUsuario">Usuario</label>
+                                <input id="txtUsuario" type="text"
                                        name="txtUsuario"
                                        class="form-control"
                                        required>
                             </div>
 
                             <div class="col-md-6 mb-3">
-                                <label>Clave</label>
-                                <input type="password"
+                                <label for="txtClave">Clave</label>
+                                <input id="txtClave" type="password"
                                        name="txtClave"
                                        class="form-control"
                                        required>
                             </div>
 
                             <div class="col-md-6 mb-3">
-                                <label>Teléfono</label>
-                                <input type="text"
+                                <label for="txtTelefono">Teléfono</label>
+                                <input id="txtTelefono" type="text"
                                        name="txtTelefono"
                                        class="form-control">
                             </div>
 
                             <div class="col-md-6 mb-3">
-                                <label>Correo</label>
-                                <input type="email"
+                                <label for="txtCorreo">Correo</label>
+                                <input id="txtCorreo" type="email"
                                        name="txtCorreo"
                                        class="form-control">
                             </div>
 
                             <div class="col-md-6 mb-3">
-                                <label>Rol</label>
-                                <select name="cmbRol" class="form-select" required>
+                                <label for="cmbRol">Rol</label>
+                                <select id="cmbRol" name="cmbRol" class="form-select" required>
                                     <% for(BeanRol r : listaRoles){ %>
                                         <option value="<%=r.getIdRol()%>">
                                             <%=r.getNombreRol()%>
@@ -107,8 +107,8 @@ request.setAttribute("tituloPagina", "Panel Administrativo");
                             </div>
 
                             <div class="col-md-6 mb-3">
-                                <label>Estado</label>
-                                <select name="cmbEstado" class="form-select">
+                                <label for="cmbEstado">Estado</label>
+                                <select id="cmbEstado" name="cmbEstado" class="form-select">
                                     <option value="ACTIVO">ACTIVO</option>
                                     <option value="INACTIVO">INACTIVO</option>
                                 </select>

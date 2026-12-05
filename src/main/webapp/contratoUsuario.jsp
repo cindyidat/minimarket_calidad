@@ -105,8 +105,8 @@ request.setAttribute("tituloPagina", "Contrato del Trabajador");
                         <div class="row">
 
                             <div class="col-md-4 mb-3">
-                                <label class="form-label">Tipo de Contrato</label>
-                                <select name="cmbTipoContrato" class="form-select" required>
+                                <label class="form-label" for="cmbTipoContrato">Tipo de Contrato</label>
+                                <select id="cmbTipoContrato" name="cmbTipoContrato" class="form-select" required>
                                     <option value="Indefinido">Indefinido</option>
                                     <option value="Plazo Fijo">Plazo Fijo</option>
                                     <option value="Part Time">Part Time</option>
@@ -114,14 +114,14 @@ request.setAttribute("tituloPagina", "Contrato del Trabajador");
                             </div>
 
                             <div class="col-md-4 mb-3">
-                                <label class="form-label">Sueldo (S/)</label>
-                                <input type="number" step="0.01" name="txtSueldo"
+                                <label class="form-label" for="txtSueldo">Sueldo (S/)</label>
+                                <input id="txtSueldo" type="number" step="0.01" name="txtSueldo"
                                        class="form-control" required>
                             </div>
 
                             <div class="col-md-4 mb-3">
-                                <label class="form-label">Fecha de Inicio</label>
-                                <input type="date" name="txtFechaInicio"
+                                <label class="form-label" for="txtFechaInicio">Fecha de Inicio</label>
+                                <input id="txtFechaInicio" type="date" name="txtFechaInicio"
                                        class="form-control" required>
                             </div>
 

@@ -54,64 +54,64 @@ request.setAttribute("tituloPagina", "Editar Producto");
                         <div class="row">
 
                             <div class="col-md-6 mb-3">
-                                <label class="form-label">Nombre</label>
-                                <input type="text" name="txtNombre"
+                                <label class="form-label" for="txtNombre">Nombre</label>
+                                <input id="txtNombre" type="text" name="txtNombre"
                                        value="<%=p.getNombreProducto()%>"
                                        class="form-control">
                             </div>
 
                             <div class="col-md-6 mb-3">
-                                <label class="form-label">Descripcion</label>
-                                <input type="text" name="txtDescripcion"
+                                <label class="form-label" for="txtDescripcion">Descripcion</label>
+                                <input id="txtDescripcion" type="text" name="txtDescripcion"
                                        value="<%=p.getDescripcion()%>"
                                        class="form-control">
                             </div>
 
                             <div class="col-md-3 mb-3">
-                                <label class="form-label">Precio Compra</label>
-                                <input type="number" step="0.01" name="txtPrecioCompra"
+                                <label class="form-label" for="txtPrecioCompra">Precio Compra</label>
+                                <input id="txtPrecioCompra" type="number" step="0.01" name="txtPrecioCompra"
                                        value="<%=p.getPrecioCompra()%>"
                                        class="form-control">
                             </div>
 
                             <div class="col-md-3 mb-3">
-                                <label class="form-label">Precio Venta</label>
-                                <input type="number" step="0.01" name="txtPrecioVenta"
+                                <label class="form-label" for="txtPrecioVenta">Precio Venta</label>
+                                <input id="txtPrecioVenta" type="number" step="0.01" name="txtPrecioVenta"
                                        value="<%=p.getPrecioVenta()%>"
                                        class="form-control">
                             </div>
 
                             <div class="col-md-3 mb-3">
-                                <label class="form-label">Stock</label>
-                                <input type="number" name="txtStock"
+                                <label class="form-label" for="txtStock">Stock</label>
+                                <input id="txtStock" type="number" name="txtStock"
                                        value="<%=p.getStock()%>"
                                        class="form-control">
                             </div>
 
                             <div class="col-md-3 mb-3">
-                                <label class="form-label">Stock Minimo</label>
-                                <input type="number" name="txtStockMinimo"
+                                <label class="form-label" for="txtStockMinimo">Stock Minimo</label>
+                                <input id="txtStockMinimo" type="number" name="txtStockMinimo"
                                        value="<%=p.getStockMinimo()%>"
                                        class="form-control">
                             </div>
 
                             <div class="col-md-6 mb-3">
-                                <label class="form-label">Categoria</label>
-                                <input type="number" name="cmbCategoria"
+                                <label class="form-label" for="cmbCategoria">Categoria</label>
+                                <input id="cmbCategoria" type="number" name="cmbCategoria"
                                        value="<%=p.getIdCategoria()%>"
                                        class="form-control">
                             </div>
 
                             <div class="col-md-6 mb-3">
-                                <label class="form-label">Proveedor</label>
-                                <input type="number" name="cmbProveedor"
+                                <label class="form-label" for="cmbProveedor">Proveedor</label>
+                                <input id="cmbProveedor" type="number" name="cmbProveedor"
                                        value="<%=p.getIdProveedor()%>"
                                        class="form-control">
                             </div>
 
                             <div class="col-md-6 mb-3">
-                                <label class="form-label">Estado</label>
-                                <select name="cmbEstado" class="form-select">
+                                <label class="form-label" for="cmbEstado">Estado</label>
+                                <select id="cmbEstado" name="cmbEstado" class="form-select">
                                     <option value="ACTIVO"
                                     <%= p.getEstado().equals("ACTIVO") ? "selected" : "" %>>
                                     ACTIVO
