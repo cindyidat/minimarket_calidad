@@ -27,6 +27,9 @@ import java.util.ArrayList;
 import bean.BeanVenta;
 
 public class Sql_Venta {
+    private static final java.util.logging.Logger LOG =
+            java.util.logging.Logger.getLogger(Sql_Venta.class.getName());
+
 
     Conexion con = new Conexion();
 
@@ -69,18 +72,18 @@ public class Sql_Venta {
             v.setNumero(numero);
 
         } catch (Exception e) {
-            e.printStackTrace();
+            LOG.log(java.util.logging.Level.SEVERE, "Error en Sql_Venta", e);
             idVenta = 0;
             try {
                 if (cn != null) cn.rollback();
             } catch (SQLException ex) {
-                ex.printStackTrace();
+                LOG.log(java.util.logging.Level.SEVERE, "Error en Sql_Venta", ex);
             }
         } finally {
             try {
                 if (cn != null) cn.close();
             } catch (SQLException ex) {
-                ex.printStackTrace();
+                LOG.log(java.util.logging.Level.SEVERE, "Error en Sql_Venta", ex);
             }
         }
 
@@ -218,7 +221,7 @@ public class Sql_Venta {
             }
 
         } catch (Exception e) {
-            e.printStackTrace();
+            LOG.log(java.util.logging.Level.SEVERE, "Error en Sql_Venta", e);
         }
 
         return lista;
@@ -247,7 +250,7 @@ public class Sql_Venta {
             }
 
         } catch (Exception e) {
-            e.printStackTrace();
+            LOG.log(java.util.logging.Level.SEVERE, "Error en Sql_Venta", e);
         }
 
         return lista;
@@ -268,7 +271,7 @@ public class Sql_Venta {
             }
 
         } catch (Exception e) {
-            e.printStackTrace();
+            LOG.log(java.util.logging.Level.SEVERE, "Error en Sql_Venta", e);
         }
 
         return total;

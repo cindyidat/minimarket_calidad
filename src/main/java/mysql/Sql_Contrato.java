@@ -8,6 +8,9 @@ import java.util.ArrayList;
 import bean.BeanContrato;
 
 public class Sql_Contrato {
+    private static final java.util.logging.Logger LOG =
+            java.util.logging.Logger.getLogger(Sql_Contrato.class.getName());
+
 
     Conexion con = new Conexion();
 
@@ -37,7 +40,7 @@ public class Sql_Contrato {
 
         } catch(Exception e) {
 
-            e.printStackTrace();
+            LOG.log(java.util.logging.Level.SEVERE, "Error en Sql_Contrato", e);
         }
 
         return lista;
@@ -69,7 +72,7 @@ public class Sql_Contrato {
 
         } catch(Exception e) {
 
-            e.printStackTrace();
+            LOG.log(java.util.logging.Level.SEVERE, "Error en Sql_Contrato", e);
         }
 
         return c;
@@ -96,7 +99,7 @@ public class Sql_Contrato {
 
         } catch(Exception e) {
 
-            e.printStackTrace();
+            LOG.log(java.util.logging.Level.SEVERE, "Error en Sql_Contrato", e);
         }
     }
 
@@ -134,7 +137,7 @@ public class Sql_Contrato {
 
         } catch(Exception e) {
 
-            e.printStackTrace();
+            LOG.log(java.util.logging.Level.SEVERE, "Error en Sql_Contrato", e);
         }
     }
 

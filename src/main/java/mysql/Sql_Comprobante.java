@@ -8,6 +8,9 @@ import bean.BeanComprobante;
 import bean.BeanVenta;
 
 public class Sql_Comprobante {
+    private static final java.util.logging.Logger LOG =
+            java.util.logging.Logger.getLogger(Sql_Comprobante.class.getName());
+
 
     Conexion con = new Conexion();
 
@@ -101,7 +104,7 @@ public class Sql_Comprobante {
             }
 
         } catch (Exception e) {
-            e.printStackTrace();
+            LOG.log(java.util.logging.Level.SEVERE, "Error en Sql_Comprobante", e);
         }
 
         return c;

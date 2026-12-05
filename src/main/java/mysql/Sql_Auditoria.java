@@ -8,6 +8,9 @@ import java.util.ArrayList;
 import bean.BeanAuditoria;
 
 public class Sql_Auditoria {
+    private static final java.util.logging.Logger LOG =
+            java.util.logging.Logger.getLogger(Sql_Auditoria.class.getName());
+
 
     Conexion con = new Conexion();
 
@@ -24,7 +27,7 @@ public class Sql_Auditoria {
             ps.executeUpdate();
 
         } catch (Exception e) {
-            e.printStackTrace();
+            LOG.log(java.util.logging.Level.SEVERE, "Error en Sql_Auditoria", e);
         }
     }
 
@@ -48,7 +51,7 @@ public class Sql_Auditoria {
             }
 
         } catch (Exception e) {
-            e.printStackTrace();
+            LOG.log(java.util.logging.Level.SEVERE, "Error en Sql_Auditoria", e);
         }
 
         return lista;
@@ -69,7 +72,7 @@ public class Sql_Auditoria {
             }
 
         } catch (Exception e) {
-            e.printStackTrace();
+            LOG.log(java.util.logging.Level.SEVERE, "Error en Sql_Auditoria", e);
         }
 
         return total;
@@ -99,7 +102,7 @@ public class Sql_Auditoria {
             }
 
         } catch (Exception e) {
-            e.printStackTrace();
+            LOG.log(java.util.logging.Level.SEVERE, "Error en Sql_Auditoria", e);
         }
 
         return lista;

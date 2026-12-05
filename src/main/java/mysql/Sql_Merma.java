@@ -8,6 +8,9 @@ import java.util.ArrayList;
 import bean.BeanMerma;
 
 public class Sql_Merma {
+    private static final java.util.logging.Logger LOG =
+            java.util.logging.Logger.getLogger(Sql_Merma.class.getName());
+
 
     Conexion con = new Conexion();
 
@@ -55,7 +58,7 @@ public class Sql_Merma {
 
         } catch(Exception e) {
 
-            e.printStackTrace();
+            LOG.log(java.util.logging.Level.SEVERE, "Error en Sql_Merma", e);
         }
 
         return lista;
@@ -103,7 +106,7 @@ public class Sql_Merma {
 
         } catch(Exception e) {
 
-            e.printStackTrace();
+            LOG.log(java.util.logging.Level.SEVERE, "Error en Sql_Merma", e);
         }
     }
 }

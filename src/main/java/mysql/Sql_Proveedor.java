@@ -9,6 +9,9 @@ import java.util.ArrayList;
 import bean.BeanProveedor;
 
 public class Sql_Proveedor {
+    private static final java.util.logging.Logger LOG =
+            java.util.logging.Logger.getLogger(Sql_Proveedor.class.getName());
+
 
     Conexion con = new Conexion();
 
@@ -51,7 +54,7 @@ public class Sql_Proveedor {
 
         } catch(Exception e) {
 
-            e.printStackTrace();
+            LOG.log(java.util.logging.Level.SEVERE, "Error en Sql_Proveedor", e);
         }
 
         return lista;
@@ -89,7 +92,7 @@ public class Sql_Proveedor {
 
         } catch(Exception e) {
 
-            e.printStackTrace();
+            LOG.log(java.util.logging.Level.SEVERE, "Error en Sql_Proveedor", e);
         }
     }
 
@@ -133,7 +136,7 @@ public class Sql_Proveedor {
 
         } catch(Exception e) {
 
-            e.printStackTrace();
+            LOG.log(java.util.logging.Level.SEVERE, "Error en Sql_Proveedor", e);
         }
 
         return p;
@@ -174,7 +177,7 @@ public class Sql_Proveedor {
 
         } catch(Exception e) {
 
-            e.printStackTrace();
+            LOG.log(java.util.logging.Level.SEVERE, "Error en Sql_Proveedor", e);
         }
     }
 
@@ -208,7 +211,7 @@ public class Sql_Proveedor {
 
         } catch (Exception e) {
 
-            e.printStackTrace();
+            LOG.log(java.util.logging.Level.SEVERE, "Error en Sql_Proveedor", e);
             eliminado = false;
         }
 

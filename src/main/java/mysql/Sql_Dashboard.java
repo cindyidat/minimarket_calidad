@@ -5,6 +5,9 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 
 public class Sql_Dashboard {
+    private static final java.util.logging.Logger LOG =
+            java.util.logging.Logger.getLogger(Sql_Dashboard.class.getName());
+
 
     Conexion cn = new Conexion();
 
@@ -112,7 +115,7 @@ public class Sql_Dashboard {
             }
 
         } catch (Exception e) {
-            e.printStackTrace();
+            LOG.log(java.util.logging.Level.SEVERE, "Error en Sql_Dashboard", e);
         }
 
         return meses;
@@ -147,7 +150,7 @@ public class Sql_Dashboard {
             }
 
         } catch (Exception e) {
-            e.printStackTrace();
+            LOG.log(java.util.logging.Level.SEVERE, "Error en Sql_Dashboard", e);
         }
 
         return estado;
@@ -168,7 +171,7 @@ public class Sql_Dashboard {
             }
 
         } catch (Exception e) {
-            e.printStackTrace();
+            LOG.log(java.util.logging.Level.SEVERE, "Error en Sql_Dashboard", e);
         }
 
         return total;
@@ -188,7 +191,7 @@ public class Sql_Dashboard {
             }
 
         } catch (Exception e) {
-            e.printStackTrace();
+            LOG.log(java.util.logging.Level.SEVERE, "Error en Sql_Dashboard", e);
         }
 
         return total;

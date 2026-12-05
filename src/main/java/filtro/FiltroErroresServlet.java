@@ -33,6 +33,9 @@ import jakarta.servlet.http.HttpSession;
  * forma visible ante un dato invalido.
  */
 public class FiltroErroresServlet implements Filter {
+    private static final java.util.logging.Logger LOG =
+            java.util.logging.Logger.getLogger(FiltroErroresServlet.class.getName());
+
 
     @Override
     public void init(FilterConfig filterConfig) throws ServletException {
@@ -60,7 +63,7 @@ public class FiltroErroresServlet implements Filter {
             // Cualquier otra excepcion sin control tambien se atrapa
             // aqui para no mostrar la pantalla de error de Tomcat,
             // pero se imprime en consola para poder depurarla.
-            e.printStackTrace();
+            LOG.log(java.util.logging.Level.SEVERE, "Error en FiltroErroresServlet", e);
 
             manejarError(request, response,
                     "Ocurrió un error al procesar la solicitud. "

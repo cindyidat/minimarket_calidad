@@ -8,6 +8,9 @@ import java.util.ArrayList;
 import bean.BeanAjusteInventario;
 
 public class Sql_AjusteInventario {
+    private static final java.util.logging.Logger LOG =
+            java.util.logging.Logger.getLogger(Sql_AjusteInventario.class.getName());
+
 
     Conexion con = new Conexion();
 
@@ -59,7 +62,7 @@ public class Sql_AjusteInventario {
             }
 
         } catch (Exception e) {
-            e.printStackTrace();
+            LOG.log(java.util.logging.Level.SEVERE, "Error en Sql_AjusteInventario", e);
         }
     }
 
@@ -97,7 +100,7 @@ public class Sql_AjusteInventario {
             }
 
         } catch (Exception e) {
-            e.printStackTrace();
+            LOG.log(java.util.logging.Level.SEVERE, "Error en Sql_AjusteInventario", e);
         }
 
         return lista;

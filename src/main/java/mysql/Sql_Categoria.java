@@ -8,6 +8,9 @@ import java.util.ArrayList;
 import bean.BeanCategoria;
 
 public class Sql_Categoria {
+    private static final java.util.logging.Logger LOG =
+            java.util.logging.Logger.getLogger(Sql_Categoria.class.getName());
+
 
     Conexion con = new Conexion();
 
@@ -41,7 +44,7 @@ public class Sql_Categoria {
 
         } catch(Exception e) {
 
-            e.printStackTrace();
+            LOG.log(java.util.logging.Level.SEVERE, "Error en Sql_Categoria", e);
         }
 
         return lista;
@@ -78,7 +81,7 @@ public class Sql_Categoria {
 
         } catch(Exception e) {
 
-            e.printStackTrace();
+            LOG.log(java.util.logging.Level.SEVERE, "Error en Sql_Categoria", e);
         }
 
         return c;
@@ -104,7 +107,7 @@ public class Sql_Categoria {
 
         } catch(Exception e) {
 
-            e.printStackTrace();
+            LOG.log(java.util.logging.Level.SEVERE, "Error en Sql_Categoria", e);
         }
     }
 
@@ -133,7 +136,7 @@ public class Sql_Categoria {
 
         } catch(Exception e) {
 
-            e.printStackTrace();
+            LOG.log(java.util.logging.Level.SEVERE, "Error en Sql_Categoria", e);
         }
     }
 
@@ -155,7 +158,7 @@ public class Sql_Categoria {
 
         } catch(Exception e) {
 
-            e.printStackTrace();
+            LOG.log(java.util.logging.Level.SEVERE, "Error en Sql_Categoria", e);
         }
     }
 

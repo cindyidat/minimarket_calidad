@@ -8,6 +8,9 @@ import java.util.ArrayList;
 import bean.BeanRol;
 
 public class Sql_Rol {
+    private static final java.util.logging.Logger LOG =
+            java.util.logging.Logger.getLogger(Sql_Rol.class.getName());
+
 
     Conexion con = new Conexion();
 
@@ -41,7 +44,7 @@ public class Sql_Rol {
 
         } catch(Exception e) {
 
-            e.printStackTrace();
+            LOG.log(java.util.logging.Level.SEVERE, "Error en Sql_Rol", e);
         }
 
         return lista;

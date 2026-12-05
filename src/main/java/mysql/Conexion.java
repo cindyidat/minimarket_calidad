@@ -4,6 +4,9 @@ import java.sql.Connection;
 import java.sql.DriverManager;
 
 public class Conexion {
+    private static final java.util.logging.Logger LOG =
+            java.util.logging.Logger.getLogger(Conexion.class.getName());
+
 
     Connection cn;
 
@@ -30,7 +33,7 @@ public class Conexion {
 
         } catch (Exception e) {
 
-            e.printStackTrace();
+            LOG.log(java.util.logging.Level.SEVERE, "Error en Conexion", e);
         }
 
         return cn;

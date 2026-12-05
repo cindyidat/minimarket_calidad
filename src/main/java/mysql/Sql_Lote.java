@@ -9,6 +9,9 @@ import java.util.ArrayList;
 import bean.BeanLote;
 
 public class Sql_Lote {
+    private static final java.util.logging.Logger LOG =
+            java.util.logging.Logger.getLogger(Sql_Lote.class.getName());
+
 
     private static final java.util.logging.Logger LOG =
             java.util.logging.Logger.getLogger(Sql_Lote.class.getName());
@@ -39,7 +42,7 @@ public class Sql_Lote {
 
         } catch(Exception e) {
 
-            e.printStackTrace();
+            LOG.log(java.util.logging.Level.SEVERE, "Error en Sql_Lote", e);
         }
 
         return lista;
@@ -80,7 +83,7 @@ public class Sql_Lote {
             }
 
         } catch(Exception e) {
-            e.printStackTrace();
+            LOG.log(java.util.logging.Level.SEVERE, "Error en Sql_Lote", e);
         }
     }
 
@@ -111,7 +114,7 @@ public class Sql_Lote {
 
         } catch(Exception e) {
 
-            e.printStackTrace();
+            LOG.log(java.util.logging.Level.SEVERE, "Error en Sql_Lote", e);
         }
 
         return lista;
@@ -174,7 +177,7 @@ public class Sql_Lote {
             }
 
         } catch (Exception e) {
-            e.printStackTrace();
+            LOG.log(java.util.logging.Level.SEVERE, "Error en Sql_Lote", e);
         }
     }
 
@@ -203,7 +206,7 @@ public class Sql_Lote {
             }
 
         } catch(Exception e) {
-            e.printStackTrace();
+            LOG.log(java.util.logging.Level.SEVERE, "Error en Sql_Lote", e);
         }
 
         return lista;
@@ -224,7 +227,7 @@ public class Sql_Lote {
             }
 
         } catch(Exception e) {
-            e.printStackTrace();
+            LOG.log(java.util.logging.Level.SEVERE, "Error en Sql_Lote", e);
         }
 
         return total;
@@ -254,7 +257,7 @@ public class Sql_Lote {
             }
 
         } catch (Exception e) {
-            e.printStackTrace();
+            LOG.log(java.util.logging.Level.SEVERE, "Error en Sql_Lote", e);
         }
 
         return lista;
@@ -284,7 +287,7 @@ public class Sql_Lote {
             }
 
         } catch (Exception e) {
-            e.printStackTrace();
+            LOG.log(java.util.logging.Level.SEVERE, "Error en Sql_Lote", e);
         }
 
         return l;

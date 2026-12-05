@@ -6,6 +6,9 @@ import java.sql.PreparedStatement;
 import bean.BeanDetalleVenta;
 
 public class Sql_DetalleVenta {
+    private static final java.util.logging.Logger LOG =
+            java.util.logging.Logger.getLogger(Sql_DetalleVenta.class.getName());
+
 
     Conexion con = new Conexion();
 
@@ -48,7 +51,7 @@ public class Sql_DetalleVenta {
 
         } catch(Exception e) {
 
-            e.printStackTrace();
+            LOG.log(java.util.logging.Level.SEVERE, "Error en Sql_DetalleVenta", e);
         }
     }
 }

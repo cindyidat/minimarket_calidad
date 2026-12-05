@@ -9,6 +9,9 @@ import bean.BeanUsuario;
 import org.mindrot.jbcrypt.BCrypt;
 
 public class Sql_Usuario {
+    private static final java.util.logging.Logger LOG =
+            java.util.logging.Logger.getLogger(Sql_Usuario.class.getName());
+
 
     private static final java.util.logging.Logger LOG =
             java.util.logging.Logger.getLogger(Sql_Usuario.class.getName());
@@ -52,7 +55,7 @@ public class Sql_Usuario {
             }
 
         } catch (Exception e) {
-            e.printStackTrace();
+            LOG.log(java.util.logging.Level.SEVERE, "Error en Sql_Usuario", e);
         }
 
         return bean;
@@ -114,7 +117,7 @@ public class Sql_Usuario {
             }
 
         } catch (Exception e) {
-            e.printStackTrace();
+            LOG.log(java.util.logging.Level.SEVERE, "Error en Sql_Usuario", e);
         }
 
         return lista;
@@ -169,7 +172,7 @@ public class Sql_Usuario {
             }
 
         } catch (Exception e) {
-            e.printStackTrace();
+            LOG.log(java.util.logging.Level.SEVERE, "Error en Sql_Usuario", e);
         }
 
         return u;
@@ -205,7 +208,7 @@ public class Sql_Usuario {
             ps.executeUpdate();
 
         } catch (Exception e) {
-            e.printStackTrace();
+            LOG.log(java.util.logging.Level.SEVERE, "Error en Sql_Usuario", e);
         }
     }
 
@@ -239,7 +242,7 @@ public class Sql_Usuario {
             ps.executeUpdate();
 
         } catch (Exception e) {
-            e.printStackTrace();
+            LOG.log(java.util.logging.Level.SEVERE, "Error en Sql_Usuario", e);
         }
     }
 
@@ -260,7 +263,7 @@ public class Sql_Usuario {
             ps.executeUpdate();
 
         } catch (Exception e) {
-            e.printStackTrace();
+            LOG.log(java.util.logging.Level.SEVERE, "Error en Sql_Usuario", e);
         }
     }
 
@@ -280,7 +283,7 @@ public class Sql_Usuario {
             ps.executeUpdate();
 
         } catch (Exception e) {
-            e.printStackTrace();
+            LOG.log(java.util.logging.Level.SEVERE, "Error en Sql_Usuario", e);
         }
     }
 
@@ -345,7 +348,7 @@ public class Sql_Usuario {
             }
 
         } catch (Exception e) {
-            e.printStackTrace();
+            LOG.log(java.util.logging.Level.SEVERE, "Error en Sql_Usuario", e);
         }
 
         return bean;

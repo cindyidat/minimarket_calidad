@@ -9,6 +9,9 @@ import java.util.ArrayList;
 import bean.BeanProducto;
 
 public class Sql_Producto {
+    private static final java.util.logging.Logger LOG =
+            java.util.logging.Logger.getLogger(Sql_Producto.class.getName());
+
 
     Conexion con = new Conexion();
 
@@ -34,7 +37,7 @@ public class Sql_Producto {
             }
 
         } catch (Exception e) {
-            e.printStackTrace();
+            LOG.log(java.util.logging.Level.SEVERE, "Error en Sql_Producto", e);
         }
 
         return lista;
@@ -61,7 +64,7 @@ public class Sql_Producto {
             }
 
         } catch (Exception e) {
-            e.printStackTrace();
+            LOG.log(java.util.logging.Level.SEVERE, "Error en Sql_Producto", e);
         }
 
         return lista;
@@ -87,7 +90,7 @@ public class Sql_Producto {
             }
 
         } catch (Exception e) {
-            e.printStackTrace();
+            LOG.log(java.util.logging.Level.SEVERE, "Error en Sql_Producto", e);
         }
 
         return lista;
@@ -125,7 +128,7 @@ public class Sql_Producto {
             ps.executeUpdate();
 
         } catch (Exception e) {
-            e.printStackTrace();
+            LOG.log(java.util.logging.Level.SEVERE, "Error en Sql_Producto", e);
         }
     }
 
@@ -156,7 +159,7 @@ public class Sql_Producto {
             }
 
         } catch (Exception e) {
-            e.printStackTrace();
+            LOG.log(java.util.logging.Level.SEVERE, "Error en Sql_Producto", e);
         }
 
         return p;
@@ -197,7 +200,7 @@ public class Sql_Producto {
             ps.executeUpdate();
 
         } catch (Exception e) {
-            e.printStackTrace();
+            LOG.log(java.util.logging.Level.SEVERE, "Error en Sql_Producto", e);
         }
     }
 
@@ -220,7 +223,7 @@ public class Sql_Producto {
             return true;
 
         } catch (Exception e) {
-            e.printStackTrace();
+            LOG.log(java.util.logging.Level.SEVERE, "Error en Sql_Producto", e);
             return false;
         }
     }
@@ -245,7 +248,7 @@ public class Sql_Producto {
             ps.executeUpdate();
 
         } catch (Exception e) {
-            e.printStackTrace();
+            LOG.log(java.util.logging.Level.SEVERE, "Error en Sql_Producto", e);
         }
     }
 
@@ -269,7 +272,7 @@ public class Sql_Producto {
             ps.executeUpdate();
 
         } catch (Exception e) {
-            e.printStackTrace();
+            LOG.log(java.util.logging.Level.SEVERE, "Error en Sql_Producto", e);
         }
     }
 
@@ -301,7 +304,7 @@ public class Sql_Producto {
             }
 
         } catch (Exception e) {
-            e.printStackTrace();
+            LOG.log(java.util.logging.Level.SEVERE, "Error en Sql_Producto", e);
         }
 
         return lista;
@@ -334,7 +337,7 @@ public class Sql_Producto {
             }
 
         } catch (Exception e) {
-            e.printStackTrace();
+            LOG.log(java.util.logging.Level.SEVERE, "Error en Sql_Producto", e);
         }
 
         return lista;
@@ -357,7 +360,7 @@ public class Sql_Producto {
             }
 
         } catch (Exception e) {
-            e.printStackTrace();
+            LOG.log(java.util.logging.Level.SEVERE, "Error en Sql_Producto", e);
         }
 
         return total;
