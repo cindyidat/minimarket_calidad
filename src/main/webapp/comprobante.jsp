@@ -116,28 +116,25 @@ request.setAttribute("tituloPagina", "Panel Administrativo");
 
     <% if (!esFactura) { %>
     /* Boleta: ticket de 80 mm. En pantalla no se ve; solo al imprimir. */
-    @page { size: 80mm auto; margin: 3mm; }
+    @page { size: 80mm auto; margin: 2mm; }
     .ticket { display: none; }
     @media print {
         .comprobante { display: none !important; }
         .ticket {
             display: block !important;
-            width: 72mm;
+            width: 74mm;
             margin: 0 auto;
             font-family: 'Courier New', Courier, monospace;
-            font-size: 11px;
-            line-height: 1.25;
+            font-size: 13px;
+            line-height: 1.3;
             color: #000;
         }
         .ticket .c { text-align: center; }
         .ticket .r { display: flex; justify-content: space-between; }
         .ticket .b { font-weight: 700; }
         .ticket hr { border: 0; border-top: 1px dashed #000; margin: 4px 0; }
-        .ticket .qr {
-            border: 1px dashed #000; height: 60px; margin: 6px auto;
-            width: 60px; display: flex; align-items: center; justify-content: center;
-            font-size: 9px; text-align: center;
-        }
+        .ticket .qr svg { width: 34mm; height: 34mm; display: block; margin: 4px auto; }
+        .ticket .qr small { display: block; text-align: center; font-size: 10px; }
     }
     <% } %>
 
@@ -238,7 +235,7 @@ request.setAttribute("tituloPagina", "Panel Administrativo");
                         <div class="r"><span>Vuelto</span><span>S/ <%= String.format("%.2f", v.getVuelto()) %></span></div>
                         <% } %>
                         <hr>
-                        <div class="qr">QR DE<br>DEMOSTRACI&Oacute;N</div>
+                        <div class="qr"><%= util.QrDemo.svg(String.valueOf(v.getIdVenta())) %><small>QR DE DEMOSTRACI&Oacute;N</small></div>
                         <div class="c">Representaci&oacute;n impresa de prueba.</div>
                         <div class="c">Sistema acad&eacute;mico, sin validez tributaria.</div>
                         <div class="c">&iexcl;Gracias por su compra!</div>
