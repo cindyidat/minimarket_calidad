@@ -18,31 +18,20 @@ public class Sql_Producto {
 
         ArrayList<BeanProducto> lista = new ArrayList<BeanProducto>();
 
-        try {
+        String sql =
+                "SELECT p.*, c.nombreCategoria " +
+                "FROM producto p " +
+                "INNER JOIN categoria c " +
+                "ON p.idCategoria = c.idCategoria " +
+                "WHERE p.stock <= p.stockMinimo";
 
-            Connection cn = con.conectar();
-
-            String sql =
-                    "SELECT p.*, c.nombreCategoria " +
-                    "FROM producto p " +
-                    "INNER JOIN categoria c " +
-                    "ON p.idCategoria = c.idCategoria " +
-                    "WHERE p.stock <= p.stockMinimo";
-
-            PreparedStatement ps = cn.prepareStatement(sql);
-
-            ResultSet rs = ps.executeQuery();
+        try (Connection cn = con.conectar();
+             PreparedStatement ps = cn.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
 
             while (rs.next()) {
-
-                BeanProducto p = mapearProducto(rs);
-
-                lista.add(p);
+                lista.add(mapearProducto(rs));
             }
-
-            rs.close();
-            ps.close();
-            cn.close();
 
         } catch (Exception e) {
             e.printStackTrace();
@@ -57,30 +46,19 @@ public class Sql_Producto {
 
         ArrayList<BeanProducto> lista = new ArrayList<BeanProducto>();
 
-        try {
+        String sql =
+                "SELECT p.*, c.nombreCategoria " +
+                "FROM producto p " +
+                "INNER JOIN categoria c " +
+                "ON p.idCategoria = c.idCategoria";
 
-            Connection cn = con.conectar();
-
-            String sql =
-                    "SELECT p.*, c.nombreCategoria " +
-                    "FROM producto p " +
-                    "INNER JOIN categoria c " +
-                    "ON p.idCategoria = c.idCategoria";
-
-            PreparedStatement ps = cn.prepareStatement(sql);
-
-            ResultSet rs = ps.executeQuery();
+        try (Connection cn = con.conectar();
+             PreparedStatement ps = cn.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
 
             while (rs.next()) {
-
-                BeanProducto p = mapearProducto(rs);
-
-                lista.add(p);
+                lista.add(mapearProducto(rs));
             }
-
-            rs.close();
-            ps.close();
-            cn.close();
 
         } catch (Exception e) {
             e.printStackTrace();
@@ -88,38 +66,27 @@ public class Sql_Producto {
 
         return lista;
     }
-    
+
     public ArrayList<BeanProducto> listarProductosActivos() {
 
         ArrayList<BeanProducto> lista = new ArrayList<>();
 
-        try {
-
-            Connection cn = con.conectar();
-
-            String sql =
+        String sql =
                 "SELECT p.*, c.nombreCategoria " +
                 "FROM producto p " +
                 "INNER JOIN categoria c " +
                 "ON p.idCategoria = c.idCategoria " +
                 "WHERE p.estado='ACTIVO'";
 
-            PreparedStatement ps = cn.prepareStatement(sql);
+        try (Connection cn = con.conectar();
+             PreparedStatement ps = cn.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
 
-            ResultSet rs = ps.executeQuery();
-
-            while(rs.next()){
-
-                BeanProducto p = mapearProducto(rs);
-
-                lista.add(p);
+            while (rs.next()) {
+                lista.add(mapearProducto(rs));
             }
 
-            rs.close();
-            ps.close();
-            cn.close();
-
-        } catch(Exception e){
+        } catch (Exception e) {
             e.printStackTrace();
         }
 
@@ -130,23 +97,20 @@ public class Sql_Producto {
 
     public void registrarProducto(BeanProducto p) {
 
-        try {
+        String sql =
+                "INSERT INTO producto(" +
+                "nombreProducto," +
+                "descripcion," +
+                "precioCompra," +
+                "precioVenta," +
+                "stock," +
+                "stockMinimo," +
+                "idCategoria," +
+                "idProveedor," +
+                "estado) VALUES(?,?,?,?,?,?,?,?,?)";
 
-            Connection cn = con.conectar();
-
-            String sql =
-                    "INSERT INTO producto(" +
-                    "nombreProducto," +
-                    "descripcion," +
-                    "precioCompra," +
-                    "precioVenta," +
-                    "stock," +
-                    "stockMinimo," +
-                    "idCategoria," +
-                    "idProveedor," +
-                    "estado) VALUES(?,?,?,?,?,?,?,?,?)";
-
-            PreparedStatement ps = cn.prepareStatement(sql);
+        try (Connection cn = con.conectar();
+             PreparedStatement ps = cn.prepareStatement(sql)) {
 
             ps.setString(1, p.getNombreProducto());
             ps.setString(2, p.getDescripcion());
@@ -160,9 +124,6 @@ public class Sql_Producto {
 
             ps.executeUpdate();
 
-            ps.close();
-            cn.close();
-
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -174,32 +135,25 @@ public class Sql_Producto {
 
         BeanProducto p = new BeanProducto();
 
-        try {
+        String sql =
+                "SELECT p.*, c.nombreCategoria " +
+                "FROM producto p " +
+                "INNER JOIN categoria c " +
+                "ON p.idCategoria = c.idCategoria " +
+                "WHERE p.idProducto=?";
 
-            Connection cn = con.conectar();
-
-            String sql =
-                    "SELECT p.*, c.nombreCategoria " +
-                    "FROM producto p " +
-                    "INNER JOIN categoria c " +
-                    "ON p.idCategoria = c.idCategoria " +
-                    "WHERE p.idProducto=?";
-
-            PreparedStatement ps = cn.prepareStatement(sql);
+        try (Connection cn = con.conectar();
+             PreparedStatement ps = cn.prepareStatement(sql)) {
 
             ps.setInt(1, id);
 
-            ResultSet rs = ps.executeQuery();
+            try (ResultSet rs = ps.executeQuery()) {
 
-            if (rs.next()) {
-
-                p = mapearProducto(rs);
-                p.setTipoIgv(rs.getString("tipoIgv"));
+                if (rs.next()) {
+                    p = mapearProducto(rs);
+                    p.setTipoIgv(rs.getString("tipoIgv"));
+                }
             }
-
-            rs.close();
-            ps.close();
-            cn.close();
 
         } catch (Exception e) {
             e.printStackTrace();
@@ -207,70 +161,42 @@ public class Sql_Producto {
 
         return p;
     }
-    
+
     // ACTUALIZAR
 
     public void actualizarProducto(
             BeanProducto p) {
 
-        try {
+        String sql =
+                "UPDATE producto SET "
+                + "nombreProducto=?,"
+                + "descripcion=?,"
+                + "precioCompra=?,"
+                + "precioVenta=?,"
+                + "stock=?,"
+                + "stockMinimo=?,"
+                + "idCategoria=?,"
+                + "idProveedor=?,"
+                + "estado=? "
+                + "WHERE idProducto=?";
 
-            Connection cn =
-                    con.conectar();
+        try (Connection cn = con.conectar();
+             PreparedStatement ps = cn.prepareStatement(sql)) {
 
-            String sql =
-            "UPDATE producto SET "
-            + "nombreProducto=?,"
-            + "descripcion=?,"
-            + "precioCompra=?,"
-            + "precioVenta=?,"
-            + "stock=?,"
-            + "stockMinimo=?,"
-            + "idCategoria=?,"
-            + "idProveedor=?,"
-            + "estado=? "
-            + "WHERE idProducto=?";
-
-            PreparedStatement ps =
-                    cn.prepareStatement(sql);
-
-            ps.setString(1,
-                    p.getNombreProducto());
-
-            ps.setString(2,
-                    p.getDescripcion());
-
-            ps.setDouble(3,
-                    p.getPrecioCompra());
-
-            ps.setDouble(4,
-                    p.getPrecioVenta());
-
-            ps.setInt(5,
-                    p.getStock());
-
-            ps.setInt(6,
-                    p.getStockMinimo());
-
-            ps.setInt(7,
-                    p.getIdCategoria());
-
-            ps.setInt(8,
-                    p.getIdProveedor());
-
-            ps.setString(9,
-                    p.getEstado());
-
-            ps.setInt(10,
-                    p.getIdProducto());
+            ps.setString(1, p.getNombreProducto());
+            ps.setString(2, p.getDescripcion());
+            ps.setDouble(3, p.getPrecioCompra());
+            ps.setDouble(4, p.getPrecioVenta());
+            ps.setInt(5, p.getStock());
+            ps.setInt(6, p.getStockMinimo());
+            ps.setInt(7, p.getIdCategoria());
+            ps.setInt(8, p.getIdProveedor());
+            ps.setString(9, p.getEstado());
+            ps.setInt(10, p.getIdProducto());
 
             ps.executeUpdate();
 
-            ps.close();
-            cn.close();
-
-        } catch(Exception e) {
-
+        } catch (Exception e) {
             e.printStackTrace();
         }
     }
@@ -280,29 +206,20 @@ public class Sql_Producto {
     public boolean eliminarProducto(
             int id) {
 
-        try {
+        String sql =
+                "DELETE FROM producto "
+                + "WHERE idProducto=?";
 
-            Connection cn =
-                    con.conectar();
-
-            String sql =
-                    "DELETE FROM producto "
-                    + "WHERE idProducto=?";
-
-            PreparedStatement ps =
-                    cn.prepareStatement(sql);
+        try (Connection cn = con.conectar();
+             PreparedStatement ps = cn.prepareStatement(sql)) {
 
             ps.setInt(1, id);
 
             ps.executeUpdate();
 
-            ps.close();
-            cn.close();
-
             return true;
 
-        } catch(Exception e) {
-
+        } catch (Exception e) {
             e.printStackTrace();
             return false;
         }
@@ -314,103 +231,74 @@ public class Sql_Producto {
             int idProducto,
             int cantidad) {
 
-        try {
+        String sql =
+                "UPDATE producto "
+                + "SET stock = stock - ? "
+                + "WHERE idProducto=?";
 
-            Connection cn =
-                    con.conectar();
-
-            String sql =
-            "UPDATE producto "
-            + "SET stock = stock - ? "
-            + "WHERE idProducto=?";
-
-            PreparedStatement ps =
-                    cn.prepareStatement(sql);
+        try (Connection cn = con.conectar();
+             PreparedStatement ps = cn.prepareStatement(sql)) {
 
             ps.setInt(1, cantidad);
-
             ps.setInt(2, idProducto);
 
             ps.executeUpdate();
 
-            ps.close();
-            cn.close();
-
-        } catch(Exception e) {
-
+        } catch (Exception e) {
             e.printStackTrace();
         }
     }
-    
- // RESTAR STOCK POR MERMA
+
+    // RESTAR STOCK POR MERMA
 
     public void restarStockPorMerma(
             int idProducto,
             int cantidad) {
 
-        try {
+        String sql =
+                "UPDATE producto "
+                + "SET stock = stock - ? "
+                + "WHERE idProducto=?";
 
-            Connection cn =
-                    con.conectar();
-
-            String sql =
-            "UPDATE producto "
-            + "SET stock = stock - ? "
-            + "WHERE idProducto=?";
-
-            PreparedStatement ps =
-                    cn.prepareStatement(sql);
+        try (Connection cn = con.conectar();
+             PreparedStatement ps = cn.prepareStatement(sql)) {
 
             ps.setInt(1, cantidad);
-
             ps.setInt(2, idProducto);
 
             ps.executeUpdate();
 
-            ps.close();
-            cn.close();
-
-        } catch(Exception e) {
-
+        } catch (Exception e) {
             e.printStackTrace();
         }
     }
- // BUSCAR PRODUCTOS POR NOMBRE (para autocompletado)
+
+    // BUSCAR PRODUCTOS POR NOMBRE (para autocompletado)
 
     public ArrayList<BeanProducto> buscarProductosPorNombre(String texto) {
 
         ArrayList<BeanProducto> lista = new ArrayList<BeanProducto>();
 
-        try {
+        String sql =
+                "SELECT p.*, c.nombreCategoria " +
+                "FROM producto p " +
+                "INNER JOIN categoria c " +
+                "ON p.idCategoria = c.idCategoria " +
+                "WHERE p.estado='ACTIVO' " +
+                "AND p.nombreProducto LIKE ? " +
+                "ORDER BY p.nombreProducto ASC " +
+                "LIMIT 10";
 
-            Connection cn = con.conectar();
-
-            String sql =
-                    "SELECT p.*, c.nombreCategoria " +
-                    "FROM producto p " +
-                    "INNER JOIN categoria c " +
-                    "ON p.idCategoria = c.idCategoria " +
-                    "WHERE p.estado='ACTIVO' " +
-                    "AND p.nombreProducto LIKE ? " +
-                    "ORDER BY p.nombreProducto ASC " +
-                    "LIMIT 10";
-
-            PreparedStatement ps = cn.prepareStatement(sql);
+        try (Connection cn = con.conectar();
+             PreparedStatement ps = cn.prepareStatement(sql)) {
 
             ps.setString(1, "%" + texto + "%");
 
-            ResultSet rs = ps.executeQuery();
-
-            while (rs.next()) {
-
-                BeanProducto p = mapearProducto(rs);
-
-                lista.add(p);
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    lista.add(mapearProducto(rs));
+                }
             }
-
-            rs.close();
-            ps.close();
-            cn.close();
 
         } catch (Exception e) {
             e.printStackTrace();
@@ -418,16 +306,14 @@ public class Sql_Producto {
 
         return lista;
     }
-    
+
+    // LISTAR PAGINADO
+
     public ArrayList<BeanProducto> listarProductosPaginado(int offset, int limite) {
 
         ArrayList<BeanProducto> lista = new ArrayList<>();
 
-        try {
-
-            Connection cn = con.conectar();
-
-            String sql =
+        String sql =
                 "SELECT p.*, c.nombreCategoria " +
                 "FROM producto p " +
                 "INNER JOIN categoria c " +
@@ -435,21 +321,17 @@ public class Sql_Producto {
                 "ORDER BY p.idProducto ASC " +
                 "LIMIT ? OFFSET ?";
 
-            PreparedStatement ps = cn.prepareStatement(sql);
+        try (Connection cn = con.conectar();
+             PreparedStatement ps = cn.prepareStatement(sql)) {
+
             ps.setInt(1, limite);
             ps.setInt(2, offset);
 
-            ResultSet rs = ps.executeQuery();
-
-            while (rs.next()) {
-
-                BeanProducto p = mapearProducto(rs);
-                lista.add(p);
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    lista.add(mapearProducto(rs));
+                }
             }
-
-            rs.close();
-            ps.close();
-            cn.close();
 
         } catch (Exception e) {
             e.printStackTrace();
@@ -458,26 +340,21 @@ public class Sql_Producto {
         return lista;
     }
 
+    // CONTAR
+
     public int contarProductos() {
 
         int total = 0;
 
-        try {
+        String sql = "SELECT COUNT(*) FROM producto";
 
-            Connection cn = con.conectar();
-
-            String sql = "SELECT COUNT(*) FROM producto";
-
-            PreparedStatement ps = cn.prepareStatement(sql);
-            ResultSet rs = ps.executeQuery();
+        try (Connection cn = con.conectar();
+             PreparedStatement ps = cn.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
 
             if (rs.next()) {
                 total = rs.getInt(1);
             }
-
-            rs.close();
-            ps.close();
-            cn.close();
 
         } catch (Exception e) {
             e.printStackTrace();
