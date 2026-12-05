@@ -18,19 +18,12 @@ public class Sql_Merma {
         ArrayList<BeanMerma> lista =
                 new ArrayList<BeanMerma>();
 
-        try {
+        String sql =
+                "SELECT * FROM merma";
 
-            Connection cn =
-                    con.conectar();
-
-            String sql =
-                    "SELECT * FROM merma";
-
-            PreparedStatement ps =
-                    cn.prepareStatement(sql);
-
-            ResultSet rs =
-                    ps.executeQuery();
+        try (Connection cn = con.conectar();
+             PreparedStatement ps = cn.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
 
             while(rs.next()) {
 
@@ -55,10 +48,6 @@ public class Sql_Merma {
                 lista.add(m);
             }
 
-            rs.close();
-            ps.close();
-            cn.close();
-
         } catch(Exception e) {
 
             e.printStackTrace();
@@ -73,9 +62,6 @@ public class Sql_Merma {
 
         try {
 
-            Connection cn =
-                    con.conectar();
-
             String sql =
             "INSERT INTO merma("
             + "idProducto,"
@@ -84,27 +70,25 @@ public class Sql_Merma {
             + "fecha)"
             + " VALUES(?,?,?,?)";
 
-            PreparedStatement ps =
-                    cn.prepareStatement(sql);
+            try (Connection cn = con.conectar();
+                 PreparedStatement ps = cn.prepareStatement(sql)) {
 
-            ps.setInt(1,
-                    m.getIdProducto());
+                ps.setInt(1,
+                        m.getIdProducto());
 
-            ps.setInt(2,
-                    m.getCantidad());
+                ps.setInt(2,
+                        m.getCantidad());
 
-            ps.setString(3,
-                    m.getMotivo());
+                ps.setString(3,
+                        m.getMotivo());
 
-            ps.setString(4,
-                    m.getFecha());
+                ps.setString(4,
+                        m.getFecha());
 
-            ps.executeUpdate();
+                ps.executeUpdate();
+            }
 
-            ps.close();
-            cn.close();
-
-            // DESCONTAR STOCK DEL PRODUCTO
+            // DESCONTAR STOCK DEL PRODUCTO (solo si la merma se registro)
             Sql_Producto sqlProducto =
                     new Sql_Producto();
 

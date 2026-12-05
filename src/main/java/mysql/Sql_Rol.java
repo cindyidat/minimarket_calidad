@@ -18,19 +18,12 @@ public class Sql_Rol {
         ArrayList<BeanRol> lista =
                 new ArrayList<BeanRol>();
 
-        try {
+        String sql =
+                "SELECT * FROM rol";
 
-            Connection cn =
-                    con.conectar();
-
-            String sql =
-                    "SELECT * FROM rol";
-
-            PreparedStatement ps =
-                    cn.prepareStatement(sql);
-
-            ResultSet rs =
-                    ps.executeQuery();
+        try (Connection cn = con.conectar();
+             PreparedStatement ps = cn.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
 
             while(rs.next()) {
 
@@ -45,10 +38,6 @@ public class Sql_Rol {
 
                 lista.add(r);
             }
-
-            rs.close();
-            ps.close();
-            cn.close();
 
         } catch(Exception e) {
 

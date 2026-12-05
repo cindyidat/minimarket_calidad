@@ -202,42 +202,18 @@ public class Sql_Venta {
 
         ArrayList<BeanVenta> lista = new ArrayList<>();
 
-        try {
+        String sql =
+            "SELECT v.*, u.nombre AS nombreUsuario FROM venta v "
+            + "LEFT JOIN usuario u ON v.idUsuario = u.idUsuario "
+            + "ORDER BY v.idVenta DESC";
 
-            Connection cn = con.conectar();
-
-            String sql =
-                "SELECT v.*, u.nombre AS nombreUsuario FROM venta v "
-                + "LEFT JOIN usuario u ON v.idUsuario = u.idUsuario "
-                + "ORDER BY v.idVenta DESC";
-
-            PreparedStatement ps = cn.prepareStatement(sql);
-            ResultSet rs = ps.executeQuery();
+        try (Connection cn = con.conectar();
+             PreparedStatement ps = cn.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
 
             while (rs.next()) {
-
-                BeanVenta v = new BeanVenta();
-                v.setIdVenta(rs.getInt("idVenta"));
-                v.setFechaVenta(rs.getString("fechaVenta"));
-                v.setTotal(rs.getDouble("total"));
-                v.setIgv(rs.getDouble("igv"));
-                v.setMetodoPago(rs.getString("metodoPago"));
-                v.setVuelto(rs.getDouble("vuelto"));
-                v.setIdUsuario(rs.getInt("idUsuario"));
-                v.setTipoComprobante(rs.getString("tipoComprobante"));
-                v.setSerie(rs.getString("serie"));
-                v.setNumero(rs.getInt("numero"));
-                v.setClienteDocumento(rs.getString("clienteDocumento"));
-                v.setClienteNombre(rs.getString("clienteNombre"));
-                v.setClienteDireccion(rs.getString("clienteDireccion"));
-                v.setHoraVenta(rs.getString("horaVenta"));
-                v.setNombreUsuario(rs.getString("nombreUsuario"));
-                lista.add(v);
+                lista.add(mapearVenta(rs));
             }
-
-            rs.close();
-            ps.close();
-            cn.close();
 
         } catch (Exception e) {
             e.printStackTrace();
@@ -250,46 +226,23 @@ public class Sql_Venta {
 
         ArrayList<BeanVenta> lista = new ArrayList<>();
 
-        try {
+        String sql =
+            "SELECT v.*, u.nombre AS nombreUsuario FROM venta v "
+            + "LEFT JOIN usuario u ON v.idUsuario = u.idUsuario "
+            + "ORDER BY v.idVenta DESC "
+            + "LIMIT ? OFFSET ?";
 
-            Connection cn = con.conectar();
+        try (Connection cn = con.conectar();
+             PreparedStatement ps = cn.prepareStatement(sql)) {
 
-            String sql =
-                "SELECT v.*, u.nombre AS nombreUsuario FROM venta v "
-                + "LEFT JOIN usuario u ON v.idUsuario = u.idUsuario "
-                + "ORDER BY v.idVenta DESC "
-                + "LIMIT ? OFFSET ?";
-
-            PreparedStatement ps = cn.prepareStatement(sql);
             ps.setInt(1, limite);
             ps.setInt(2, offset);
 
-            ResultSet rs = ps.executeQuery();
-
-            while (rs.next()) {
-
-                BeanVenta v = new BeanVenta();
-                v.setIdVenta(rs.getInt("idVenta"));
-                v.setFechaVenta(rs.getString("fechaVenta"));
-                v.setTotal(rs.getDouble("total"));
-                v.setIgv(rs.getDouble("igv"));
-                v.setMetodoPago(rs.getString("metodoPago"));
-                v.setVuelto(rs.getDouble("vuelto"));
-                v.setIdUsuario(rs.getInt("idUsuario"));
-                v.setTipoComprobante(rs.getString("tipoComprobante"));
-                v.setSerie(rs.getString("serie"));
-                v.setNumero(rs.getInt("numero"));
-                v.setClienteDocumento(rs.getString("clienteDocumento"));
-                v.setClienteNombre(rs.getString("clienteNombre"));
-                v.setClienteDireccion(rs.getString("clienteDireccion"));
-                v.setHoraVenta(rs.getString("horaVenta"));
-                v.setNombreUsuario(rs.getString("nombreUsuario"));
-                lista.add(v);
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    lista.add(mapearVenta(rs));
+                }
             }
-
-            rs.close();
-            ps.close();
-            cn.close();
 
         } catch (Exception e) {
             e.printStackTrace();
@@ -302,25 +255,43 @@ public class Sql_Venta {
 
         int total = 0;
 
-        try {
+        String sql = "SELECT COUNT(*) FROM venta";
 
-            Connection cn = con.conectar();
-            String sql = "SELECT COUNT(*) FROM venta";
-            PreparedStatement ps = cn.prepareStatement(sql);
-            ResultSet rs = ps.executeQuery();
+        try (Connection cn = con.conectar();
+             PreparedStatement ps = cn.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
 
             if (rs.next()) {
                 total = rs.getInt(1);
             }
-
-            rs.close();
-            ps.close();
-            cn.close();
 
         } catch (Exception e) {
             e.printStackTrace();
         }
 
         return total;
+    }
+
+    // Convierte la fila actual del ResultSet en un BeanVenta (listados).
+    // Antes este mismo mapeo estaba copiado en listarVentas y listarVentasPaginado.
+    private BeanVenta mapearVenta(ResultSet rs) throws SQLException {
+
+        BeanVenta v = new BeanVenta();
+        v.setIdVenta(rs.getInt("idVenta"));
+        v.setFechaVenta(rs.getString("fechaVenta"));
+        v.setTotal(rs.getDouble("total"));
+        v.setIgv(rs.getDouble("igv"));
+        v.setMetodoPago(rs.getString("metodoPago"));
+        v.setVuelto(rs.getDouble("vuelto"));
+        v.setIdUsuario(rs.getInt("idUsuario"));
+        v.setTipoComprobante(rs.getString("tipoComprobante"));
+        v.setSerie(rs.getString("serie"));
+        v.setNumero(rs.getInt("numero"));
+        v.setClienteDocumento(rs.getString("clienteDocumento"));
+        v.setClienteNombre(rs.getString("clienteNombre"));
+        v.setClienteDireccion(rs.getString("clienteDireccion"));
+        v.setHoraVenta(rs.getString("horaVenta"));
+        v.setNombreUsuario(rs.getString("nombreUsuario"));
+        return v;
     }
 }

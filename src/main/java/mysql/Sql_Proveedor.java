@@ -19,20 +19,12 @@ public class Sql_Proveedor {
         ArrayList<BeanProveedor> lista =
                 new ArrayList<BeanProveedor>();
 
-        Connection cn = null;
-        PreparedStatement ps = null;
-        ResultSet rs = null;
+        String sql =
+                "SELECT * FROM proveedor";
 
-        try {
-
-            cn = con.conectar();
-
-            String sql =
-                    "SELECT * FROM proveedor";
-
-            ps = cn.prepareStatement(sql);
-
-            rs = ps.executeQuery();
+        try (Connection cn = con.conectar();
+             PreparedStatement ps = cn.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
 
             while(rs.next()) {
 
@@ -60,12 +52,6 @@ public class Sql_Proveedor {
         } catch(Exception e) {
 
             e.printStackTrace();
-
-        } finally {
-
-            try { if (rs != null) rs.close(); } catch (Exception e) {}
-            try { if (ps != null) ps.close(); } catch (Exception e) {}
-            try { if (cn != null) cn.close(); } catch (Exception e) {}
         }
 
         return lista;
@@ -76,22 +62,16 @@ public class Sql_Proveedor {
     public void registrarProveedor(
             BeanProveedor p) {
 
-        Connection cn = null;
-        PreparedStatement ps = null;
+        String sql =
+        "INSERT INTO proveedor("
+        + "razonSocial,"
+        + "ruc,"
+        + "direccion,"
+        + "telefono)"
+        + " VALUES(?,?,?,?)";
 
-        try {
-
-            cn = con.conectar();
-
-            String sql =
-            "INSERT INTO proveedor("
-            + "razonSocial,"
-            + "ruc,"
-            + "direccion,"
-            + "telefono)"
-            + " VALUES(?,?,?,?)";
-
-            ps = cn.prepareStatement(sql);
+        try (Connection cn = con.conectar();
+             PreparedStatement ps = cn.prepareStatement(sql)) {
 
             ps.setString(1,
                     p.getRazonSocial());
@@ -110,11 +90,6 @@ public class Sql_Proveedor {
         } catch(Exception e) {
 
             e.printStackTrace();
-
-        } finally {
-
-            try { if (ps != null) ps.close(); } catch (Exception e) {}
-            try { if (cn != null) cn.close(); } catch (Exception e) {}
         }
     }
 
@@ -126,51 +101,39 @@ public class Sql_Proveedor {
         BeanProveedor p =
                 new BeanProveedor();
 
-        Connection cn = null;
-        PreparedStatement ps = null;
-        ResultSet rs = null;
+        String sql =
+                "SELECT * FROM proveedor "
+                + "WHERE idProveedor=?";
 
-        try {
-
-            cn = con.conectar();
-
-            String sql =
-                    "SELECT * FROM proveedor "
-                    + "WHERE idProveedor=?";
-
-            ps = cn.prepareStatement(sql);
+        try (Connection cn = con.conectar();
+             PreparedStatement ps = cn.prepareStatement(sql)) {
 
             ps.setInt(1, id);
 
-            rs = ps.executeQuery();
+            try (ResultSet rs = ps.executeQuery()) {
 
-            if(rs.next()) {
+                if(rs.next()) {
 
-                p.setIdProveedor(
-                        rs.getInt("idProveedor"));
+                    p.setIdProveedor(
+                            rs.getInt("idProveedor"));
 
-                p.setRazonSocial(
-                        rs.getString("razonSocial"));
+                    p.setRazonSocial(
+                            rs.getString("razonSocial"));
 
-                p.setRuc(
-                        rs.getString("ruc"));
+                    p.setRuc(
+                            rs.getString("ruc"));
 
-                p.setDireccion(
-                        rs.getString("direccion"));
+                    p.setDireccion(
+                            rs.getString("direccion"));
 
-                p.setTelefono(
-                        rs.getString("telefono"));
+                    p.setTelefono(
+                            rs.getString("telefono"));
+                }
             }
 
         } catch(Exception e) {
 
             e.printStackTrace();
-
-        } finally {
-
-            try { if (rs != null) rs.close(); } catch (Exception e) {}
-            try { if (ps != null) ps.close(); } catch (Exception e) {}
-            try { if (cn != null) cn.close(); } catch (Exception e) {}
         }
 
         return p;
@@ -181,22 +144,16 @@ public class Sql_Proveedor {
     public void actualizarProveedor(
             BeanProveedor p) {
 
-        Connection cn = null;
-        PreparedStatement ps = null;
+        String sql =
+        "UPDATE proveedor SET "
+        + "razonSocial=?,"
+        + "ruc=?,"
+        + "direccion=?,"
+        + "telefono=? "
+        + "WHERE idProveedor=?";
 
-        try {
-
-            cn = con.conectar();
-
-            String sql =
-            "UPDATE proveedor SET "
-            + "razonSocial=?,"
-            + "ruc=?,"
-            + "direccion=?,"
-            + "telefono=? "
-            + "WHERE idProveedor=?";
-
-            ps = cn.prepareStatement(sql);
+        try (Connection cn = con.conectar();
+             PreparedStatement ps = cn.prepareStatement(sql)) {
 
             ps.setString(1,
                     p.getRazonSocial());
@@ -218,11 +175,6 @@ public class Sql_Proveedor {
         } catch(Exception e) {
 
             e.printStackTrace();
-
-        } finally {
-
-            try { if (ps != null) ps.close(); } catch (Exception e) {}
-            try { if (cn != null) cn.close(); } catch (Exception e) {}
         }
     }
 
@@ -236,18 +188,12 @@ public class Sql_Proveedor {
 
         boolean eliminado = false;
 
-        Connection cn = null;
-        PreparedStatement ps = null;
+        String sql =
+                "DELETE FROM proveedor "
+                + "WHERE idProveedor=?";
 
-        try {
-
-            cn = con.conectar();
-
-            String sql =
-                    "DELETE FROM proveedor "
-                    + "WHERE idProveedor=?";
-
-            ps = cn.prepareStatement(sql);
+        try (Connection cn = con.conectar();
+             PreparedStatement ps = cn.prepareStatement(sql)) {
 
             ps.setInt(1, id);
 
@@ -264,11 +210,6 @@ public class Sql_Proveedor {
 
             e.printStackTrace();
             eliminado = false;
-
-        } finally {
-
-            try { if (ps != null) ps.close(); } catch (Exception e) {}
-            try { if (cn != null) cn.close(); } catch (Exception e) {}
         }
 
         return eliminado;

@@ -18,20 +18,12 @@ public class Sql_Categoria {
         ArrayList<BeanCategoria> lista =
                 new ArrayList<BeanCategoria>();
 
-        Connection cn = null;
-        PreparedStatement ps = null;
-        ResultSet rs = null;
+        String sql =
+                "SELECT * FROM categoria";
 
-        try {
-
-            cn = con.conectar();
-
-            String sql =
-                    "SELECT * FROM categoria";
-
-            ps = cn.prepareStatement(sql);
-
-            rs = ps.executeQuery();
+        try (Connection cn = con.conectar();
+             PreparedStatement ps = cn.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
 
             while(rs.next()) {
 
@@ -50,12 +42,6 @@ public class Sql_Categoria {
         } catch(Exception e) {
 
             e.printStackTrace();
-
-        } finally {
-
-            try { if (rs != null) rs.close(); } catch (Exception e) {}
-            try { if (ps != null) ps.close(); } catch (Exception e) {}
-            try { if (cn != null) cn.close(); } catch (Exception e) {}
         }
 
         return lista;
@@ -69,42 +55,30 @@ public class Sql_Categoria {
         BeanCategoria c =
                 new BeanCategoria();
 
-        Connection cn = null;
-        PreparedStatement ps = null;
-        ResultSet rs = null;
+        String sql =
+                "SELECT * FROM categoria "
+                + "WHERE idCategoria=?";
 
-        try {
-
-            cn = con.conectar();
-
-            String sql =
-                    "SELECT * FROM categoria "
-                    + "WHERE idCategoria=?";
-
-            ps = cn.prepareStatement(sql);
+        try (Connection cn = con.conectar();
+             PreparedStatement ps = cn.prepareStatement(sql)) {
 
             ps.setInt(1, id);
 
-            rs = ps.executeQuery();
+            try (ResultSet rs = ps.executeQuery()) {
 
-            if(rs.next()) {
+                if(rs.next()) {
 
-                c.setIdCategoria(
-                        rs.getInt("idCategoria"));
+                    c.setIdCategoria(
+                            rs.getInt("idCategoria"));
 
-                c.setNombreCategoria(
-                        rs.getString("nombreCategoria"));
+                    c.setNombreCategoria(
+                            rs.getString("nombreCategoria"));
+                }
             }
 
         } catch(Exception e) {
 
             e.printStackTrace();
-
-        } finally {
-
-            try { if (rs != null) rs.close(); } catch (Exception e) {}
-            try { if (ps != null) ps.close(); } catch (Exception e) {}
-            try { if (cn != null) cn.close(); } catch (Exception e) {}
         }
 
         return c;
@@ -115,18 +89,12 @@ public class Sql_Categoria {
     public void registrarCategoria(
             BeanCategoria c) {
 
-        Connection cn = null;
-        PreparedStatement ps = null;
+        String sql =
+                "INSERT INTO categoria(nombreCategoria) "
+                + "VALUES(?)";
 
-        try {
-
-            cn = con.conectar();
-
-            String sql =
-                    "INSERT INTO categoria(nombreCategoria) "
-                    + "VALUES(?)";
-
-            ps = cn.prepareStatement(sql);
+        try (Connection cn = con.conectar();
+             PreparedStatement ps = cn.prepareStatement(sql)) {
 
             ps.setString(
                     1,
@@ -137,11 +105,6 @@ public class Sql_Categoria {
         } catch(Exception e) {
 
             e.printStackTrace();
-
-        } finally {
-
-            try { if (ps != null) ps.close(); } catch (Exception e) {}
-            try { if (cn != null) cn.close(); } catch (Exception e) {}
         }
     }
 
@@ -150,19 +113,13 @@ public class Sql_Categoria {
     public void actualizarCategoria(
             BeanCategoria c) {
 
-        Connection cn = null;
-        PreparedStatement ps = null;
+        String sql =
+                "UPDATE categoria "
+                + "SET nombreCategoria=? "
+                + "WHERE idCategoria=?";
 
-        try {
-
-            cn = con.conectar();
-
-            String sql =
-                    "UPDATE categoria "
-                    + "SET nombreCategoria=? "
-                    + "WHERE idCategoria=?";
-
-            ps = cn.prepareStatement(sql);
+        try (Connection cn = con.conectar();
+             PreparedStatement ps = cn.prepareStatement(sql)) {
 
             ps.setString(
                     1,
@@ -177,11 +134,6 @@ public class Sql_Categoria {
         } catch(Exception e) {
 
             e.printStackTrace();
-
-        } finally {
-
-            try { if (ps != null) ps.close(); } catch (Exception e) {}
-            try { if (cn != null) cn.close(); } catch (Exception e) {}
         }
     }
 
@@ -190,18 +142,12 @@ public class Sql_Categoria {
     public void eliminarCategoria(
             int id) {
 
-        Connection cn = null;
-        PreparedStatement ps = null;
+        String sql =
+                "DELETE FROM categoria "
+                + "WHERE idCategoria=?";
 
-        try {
-
-            cn = con.conectar();
-
-            String sql =
-                    "DELETE FROM categoria "
-                    + "WHERE idCategoria=?";
-
-            ps = cn.prepareStatement(sql);
+        try (Connection cn = con.conectar();
+             PreparedStatement ps = cn.prepareStatement(sql)) {
 
             ps.setInt(1, id);
 
@@ -210,11 +156,6 @@ public class Sql_Categoria {
         } catch(Exception e) {
 
             e.printStackTrace();
-
-        } finally {
-
-            try { if (ps != null) ps.close(); } catch (Exception e) {}
-            try { if (cn != null) cn.close(); } catch (Exception e) {}
         }
     }
 

@@ -19,87 +19,85 @@ public class Sql_Comprobante {
 
         BeanComprobante c = null;
 
-        try {
-
-            Connection cn = con.conectar();
+        try (Connection cn = con.conectar()) {
 
             // ── CABECERA: venta + nombre del cajero ─────────
-            PreparedStatement ps = cn.prepareStatement(
+            try (PreparedStatement ps = cn.prepareStatement(
                     "SELECT v.*, u.nombre AS cajero "
                   + "FROM venta v "
                   + "LEFT JOIN usuario u ON u.idUsuario = v.idUsuario "
-                  + "WHERE v.idVenta = ?");
-            ps.setInt(1, idVenta);
-            ResultSet rs = ps.executeQuery();
+                  + "WHERE v.idVenta = ?")) {
 
-            if (rs.next()) {
+                ps.setInt(1, idVenta);
 
-                BeanVenta v = new BeanVenta();
-                v.setIdVenta(rs.getInt("idVenta"));
-                v.setFechaVenta(rs.getString("fechaVenta"));
-                v.setHoraVenta(rs.getString("horaVenta"));
-                v.setTotal(rs.getDouble("total"));
-                v.setIgv(rs.getDouble("igv"));
-                v.setMetodoPago(rs.getString("metodoPago"));
-                v.setVuelto(rs.getDouble("vuelto"));
-                v.setIdUsuario(rs.getInt("idUsuario"));
-                v.setTipoComprobante(rs.getString("tipoComprobante"));
-                v.setSerie(rs.getString("serie"));
-                v.setNumero(rs.getInt("numero"));
-                v.setClienteDocumento(rs.getString("clienteDocumento"));
-                v.setClienteNombre(rs.getString("clienteNombre"));
-                v.setClienteDireccion(rs.getString("clienteDireccion"));
+                try (ResultSet rs = ps.executeQuery()) {
 
-                c = new BeanComprobante();
-                c.setVenta(v);
-                c.setCajero(rs.getString("cajero"));
+                    if (rs.next()) {
+
+                        BeanVenta v = new BeanVenta();
+                        v.setIdVenta(rs.getInt("idVenta"));
+                        v.setFechaVenta(rs.getString("fechaVenta"));
+                        v.setHoraVenta(rs.getString("horaVenta"));
+                        v.setTotal(rs.getDouble("total"));
+                        v.setIgv(rs.getDouble("igv"));
+                        v.setMetodoPago(rs.getString("metodoPago"));
+                        v.setVuelto(rs.getDouble("vuelto"));
+                        v.setIdUsuario(rs.getInt("idUsuario"));
+                        v.setTipoComprobante(rs.getString("tipoComprobante"));
+                        v.setSerie(rs.getString("serie"));
+                        v.setNumero(rs.getInt("numero"));
+                        v.setClienteDocumento(rs.getString("clienteDocumento"));
+                        v.setClienteNombre(rs.getString("clienteNombre"));
+                        v.setClienteDireccion(rs.getString("clienteDireccion"));
+
+                        c = new BeanComprobante();
+                        c.setVenta(v);
+                        c.setCajero(rs.getString("cajero"));
+                    }
+                }
             }
-
-            rs.close();
-            ps.close();
 
             // ── DETALLE: productos de la venta ──────────────
             if (c != null) {
 
-                PreparedStatement psD = cn.prepareStatement(
+                try (PreparedStatement psD = cn.prepareStatement(
                         "SELECT d.cantidad, d.precio, d.subtotal, "
                       + "p.nombreProducto, p.tipoIgv "
                       + "FROM detalle_venta d "
                       + "JOIN producto p ON p.idProducto = d.idProducto "
                       + "WHERE d.idVenta = ? "
-                      + "ORDER BY d.idDetalle");
-                psD.setInt(1, idVenta);
-                ResultSet rsD = psD.executeQuery();
+                      + "ORDER BY d.idDetalle")) {
 
-                double gravada = 0;
-                double exonerada = 0;
+                    psD.setInt(1, idVenta);
 
-                while (rsD.next()) {
+                    try (ResultSet rsD = psD.executeQuery()) {
 
-                    BeanComprobante.Linea l = new BeanComprobante.Linea();
-                    l.setCantidad(rsD.getInt("cantidad"));
-                    l.setDescripcion(rsD.getString("nombreProducto"));
-                    l.setPrecio(rsD.getDouble("precio"));
-                    l.setSubtotal(rsD.getDouble("subtotal"));
-                    l.setTipoIgv(rsD.getString("tipoIgv"));
-                    c.getLineas().add(l);
+                        double gravada = 0;
+                        double exonerada = 0;
 
-                    // Misma regla que usa el registro de venta
-                    if ("GRAVADO".equals(l.getTipoIgv())) {
-                        gravada += l.getSubtotal();
-                    } else {
-                        exonerada += l.getSubtotal();
+                        while (rsD.next()) {
+
+                            BeanComprobante.Linea l = new BeanComprobante.Linea();
+                            l.setCantidad(rsD.getInt("cantidad"));
+                            l.setDescripcion(rsD.getString("nombreProducto"));
+                            l.setPrecio(rsD.getDouble("precio"));
+                            l.setSubtotal(rsD.getDouble("subtotal"));
+                            l.setTipoIgv(rsD.getString("tipoIgv"));
+                            c.getLineas().add(l);
+
+                            // Misma regla que usa el registro de venta
+                            if ("GRAVADO".equals(l.getTipoIgv())) {
+                                gravada += l.getSubtotal();
+                            } else {
+                                exonerada += l.getSubtotal();
+                            }
+                        }
+
+                        c.setOpGravada(Math.round(gravada * 100.0) / 100.0);
+                        c.setOpExonerada(Math.round(exonerada * 100.0) / 100.0);
                     }
                 }
-
-                c.setOpGravada(Math.round(gravada * 100.0) / 100.0);
-                c.setOpExonerada(Math.round(exonerada * 100.0) / 100.0);
-
-                rsD.close();
-                psD.close();
             }
-
-            cn.close();
 
         } catch (Exception e) {
             e.printStackTrace();

@@ -16,8 +16,7 @@ public class Sql_AjusteInventario {
     // el stock total del producto SUMANDO la diferencia (no sobreescribiendo).
     public void registrarAjuste(BeanAjusteInventario a) {
 
-        try {
-            Connection cn = con.conectar();
+        try (Connection cn = con.conectar()) {
 
             // 1. Guardar el historial del ajuste
             String sqlInsert =
@@ -26,40 +25,38 @@ public class Sql_AjusteInventario {
                 "  diferencia, motivo, supervisorAut, usuarioRegistra, fechaAjuste" +
                 ") VALUES (?,?,?,?,?,?,?,?,NOW())";
 
-            PreparedStatement psInsert = cn.prepareStatement(sqlInsert);
-            psInsert.setInt   (1, a.getIdLote());
-            psInsert.setInt   (2, a.getIdProducto());
-            psInsert.setInt   (3, a.getStockSistema());
-            psInsert.setInt   (4, a.getStockFisico());
-            psInsert.setInt   (5, a.getDiferencia());
-            psInsert.setString(6, a.getMotivo());
-            psInsert.setString(7, a.getSupervisorAut());
-            psInsert.setString(8, a.getUsuarioRegistra());
-            psInsert.executeUpdate();
-            psInsert.close();
+            try (PreparedStatement psInsert = cn.prepareStatement(sqlInsert)) {
+                psInsert.setInt   (1, a.getIdLote());
+                psInsert.setInt   (2, a.getIdProducto());
+                psInsert.setInt   (3, a.getStockSistema());
+                psInsert.setInt   (4, a.getStockFisico());
+                psInsert.setInt   (5, a.getDiferencia());
+                psInsert.setString(6, a.getMotivo());
+                psInsert.setString(7, a.getSupervisorAut());
+                psInsert.setString(8, a.getUsuarioRegistra());
+                psInsert.executeUpdate();
+            }
 
             // 2. Corregir el LOTE puntual con el conteo fisico real
             String sqlLote =
                 "UPDATE lote SET cantidad = ? WHERE idLote = ?";
 
-            PreparedStatement psLote = cn.prepareStatement(sqlLote);
-            psLote.setInt(1, a.getStockFisico());
-            psLote.setInt(2, a.getIdLote());
-            psLote.executeUpdate();
-            psLote.close();
+            try (PreparedStatement psLote = cn.prepareStatement(sqlLote)) {
+                psLote.setInt(1, a.getStockFisico());
+                psLote.setInt(2, a.getIdLote());
+                psLote.executeUpdate();
+            }
 
             // 3. Ajustar el stock TOTAL del producto sumando la diferencia
             //    (no se sobreescribe, porque el producto puede tener mas lotes)
             String sqlProducto =
                 "UPDATE producto SET stock = stock + ? WHERE idProducto = ?";
 
-            PreparedStatement psProducto = cn.prepareStatement(sqlProducto);
-            psProducto.setInt(1, a.getDiferencia());
-            psProducto.setInt(2, a.getIdProducto());
-            psProducto.executeUpdate();
-            psProducto.close();
-
-            cn.close();
+            try (PreparedStatement psProducto = cn.prepareStatement(sqlProducto)) {
+                psProducto.setInt(1, a.getDiferencia());
+                psProducto.setInt(2, a.getIdProducto());
+                psProducto.executeUpdate();
+            }
 
         } catch (Exception e) {
             e.printStackTrace();
@@ -71,18 +68,16 @@ public class Sql_AjusteInventario {
 
         ArrayList<BeanAjusteInventario> lista = new ArrayList<>();
 
-        try {
-            Connection cn = con.conectar();
+        String sql =
+            "SELECT a.*, p.nombreProducto, l.fechaVencimiento AS fechaVencimientoLote " +
+            "FROM ajuste_inventario a " +
+            "INNER JOIN producto p ON a.idProducto = p.idProducto " +
+            "INNER JOIN lote l ON a.idLote = l.idLote " +
+            "ORDER BY a.fechaAjuste DESC";
 
-            String sql =
-                "SELECT a.*, p.nombreProducto, l.fechaVencimiento AS fechaVencimientoLote " +
-                "FROM ajuste_inventario a " +
-                "INNER JOIN producto p ON a.idProducto = p.idProducto " +
-                "INNER JOIN lote l ON a.idLote = l.idLote " +
-                "ORDER BY a.fechaAjuste DESC";
-
-            PreparedStatement ps = cn.prepareStatement(sql);
-            ResultSet rs = ps.executeQuery();
+        try (Connection cn = con.conectar();
+             PreparedStatement ps = cn.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
 
             while (rs.next()) {
                 BeanAjusteInventario a = new BeanAjusteInventario();
@@ -100,10 +95,6 @@ public class Sql_AjusteInventario {
                 a.setFechaAjuste         (rs.getString("fechaAjuste"));
                 lista.add(a);
             }
-
-            rs.close();
-            ps.close();
-            cn.close();
 
         } catch (Exception e) {
             e.printStackTrace();

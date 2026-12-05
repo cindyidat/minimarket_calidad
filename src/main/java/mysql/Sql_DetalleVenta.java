@@ -12,22 +12,17 @@ public class Sql_DetalleVenta {
     public void registrarDetalle(
             BeanDetalleVenta d) {
 
-        try {
+        String sql =
+        "INSERT INTO detalle_venta("
+        + "idVenta,"
+        + "idProducto,"
+        + "cantidad,"
+        + "precio,"
+        + "subtotal)"
+        + " VALUES(?,?,?,?,?)";
 
-            Connection cn =
-                    con.conectar();
-
-            String sql =
-            "INSERT INTO detalle_venta("
-            + "idVenta,"
-            + "idProducto,"
-            + "cantidad,"
-            + "precio,"
-            + "subtotal)"
-            + " VALUES(?,?,?,?,?)";
-
-            PreparedStatement ps =
-                    cn.prepareStatement(sql);
+        try (Connection cn = con.conectar();
+             PreparedStatement ps = cn.prepareStatement(sql)) {
 
             ps.setInt(
                     1,
@@ -50,9 +45,6 @@ public class Sql_DetalleVenta {
                     d.getSubtotal());
 
             ps.executeUpdate();
-
-            ps.close();
-            cn.close();
 
         } catch(Exception e) {
 
