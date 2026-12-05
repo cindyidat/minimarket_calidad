@@ -45,7 +45,7 @@ public final class ValidadorPago {
         if ("YAPE".equals(m) || "PLIN".equals(m)) {
             String o = limpiar(operacion).toUpperCase();
 
-            if (!o.matches("[A-Z0-9]{6,20}")) {
+            if (!o.matches("[A-Z0-9]{3,20}")) {
                 throw new IllegalArgumentException(
                         "Ingrese el codigo de operacion de " + (m.equals("YAPE") ? "Yape" : "Plin") + ".");
             }

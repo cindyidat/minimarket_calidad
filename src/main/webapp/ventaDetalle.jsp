@@ -356,7 +356,7 @@ request.setAttribute("tituloPagina", "Panel Administrativo");
             if (!/^[0-9]{4}$/.test(ult4))         error = "Ingrese los últimos 4 dígitos de la tarjeta (del voucher).";
             else if (!/^[A-Za-z0-9]{6}$/.test(aut)) error = "Ingrese el código de autorización de 6 caracteres (del voucher).";
         } else if (error === "" && (metodo === "YAPE" || metodo === "PLIN")) {
-            if (!/^[A-Za-z0-9]{6,20}$/.test(oper)) error = "Ingrese el código de operación de " + (metodo === "YAPE" ? "Yape" : "Plin") + ".";
+            if (!/^[A-Za-z0-9]{3,20}$/.test(oper)) error = "Ingrese el código de operación de " + (metodo === "YAPE" ? "Yape" : "Plin") + ".";
         }
 
         // Boleta mayor al limite: el DNI es obligatorio
