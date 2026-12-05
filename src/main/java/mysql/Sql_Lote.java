@@ -10,6 +10,9 @@ import bean.BeanLote;
 
 public class Sql_Lote {
 
+    private static final java.util.logging.Logger LOG =
+            java.util.logging.Logger.getLogger(Sql_Lote.class.getName());
+
     Conexion con = new Conexion();
 
     // LISTAR
@@ -164,7 +167,7 @@ public class Sql_Lote {
             // entre stock total y suma de lotes). No se lanza error
             // para no bloquear la venta, pero queda como aviso en consola.
             if (pendiente > 0) {
-                System.out.println(
+                LOG.warning(
                     "ADVERTENCIA: No hay suficientes lotes registrados para "
                     + "el producto " + idProducto + ". Faltaron "
                     + pendiente + " unidades por descontar de lotes.");

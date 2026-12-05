@@ -10,6 +10,9 @@ import org.mindrot.jbcrypt.BCrypt;
 
 public class Sql_Usuario {
 
+    private static final java.util.logging.Logger LOG =
+            java.util.logging.Logger.getLogger(Sql_Usuario.class.getName());
+
     Conexion con = new Conexion();
 
     public BeanUsuario validarUsuario(
@@ -44,7 +47,7 @@ public class Sql_Usuario {
                     bean.setEstado(rs.getString("estado"));
 
                 } else {
-                    System.out.println("USUARIO NO ENCONTRADO EN BD");
+                    LOG.info("USUARIO NO ENCONTRADO EN BD");
                 }
             }
 

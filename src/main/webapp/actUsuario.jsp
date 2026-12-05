@@ -26,7 +26,7 @@ request.setAttribute("tituloPagina", "Editar Trabajador");
 %>
 
 <!DOCTYPE html>
-<html>
+<html lang="es">
 <head>
     <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta charset="ISO-8859-1">
