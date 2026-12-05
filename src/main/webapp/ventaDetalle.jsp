@@ -249,7 +249,8 @@ request.setAttribute("tituloPagina", "Panel Administrativo");
 							       step="0.05"
 							       min="0"
 							       placeholder="S/ 0.00"
-							       oninput="calcularVuelto(this.value)">
+							       oninput="calcularVuelto(this.value)"
+                                       onblur="formatearEntrega(this)">
                             </div>
                             <div class="col-md-3 d-flex align-items-end">
                                 <h5>Vuelto: S/ <span id="vuelto">0.00</span></h5>
@@ -336,6 +337,15 @@ request.setAttribute("tituloPagina", "Panel Administrativo");
     function mostrarEfectivo(metodo) {
         document.getElementById("divEfectivo").style.display =
             metodo === "EFECTIVO" ? "flex" : "none";
+    }
+
+    // Al salir del campo, muestra el monto con sus 2 decimales (ej. 50 -> 50.00)
+    function formatearEntrega(input) {
+        let valor = parseFloat(input.value);
+        if (!isNaN(valor)) {
+            input.value = valor.toFixed(2);
+            calcularVuelto(input.value);
+        }
     }
 
     function calcularVuelto(monto) {
