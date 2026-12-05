@@ -257,6 +257,27 @@ request.setAttribute("tituloPagina", "Panel Administrativo");
                             </div>
                         </div>
 
+                        <!-- Referencia del pago electronico (tarjeta o Yape/Plin) -->
+                        <div id="divReferencia" class="row mb-3" style="display:none">
+                            <div class="col-md-3" id="colUltimos4" style="display:none">
+                                <label><strong>Últimos 4 dígitos de la tarjeta:</strong></label>
+                                <input type="text" name="txtUltimos4" id="txtUltimos4"
+                                       class="form-control" maxlength="4" inputmode="numeric"
+                                       placeholder="1234" autocomplete="off">
+                            </div>
+                            <div class="col-md-3" id="colAutorizacion" style="display:none">
+                                <label><strong>Código de autorización:</strong></label>
+                                <input type="text" name="txtAutorizacion" id="txtAutorizacion"
+                                       class="form-control" maxlength="6"
+                                       placeholder="Del voucher" autocomplete="off">
+                            </div>
+                            <div class="col-md-4" id="colOperacion" style="display:none">
+                                <label><strong>Código de operación:</strong></label>
+                                <input type="text" name="txtOperacion" id="txtOperacion"
+                                       class="form-control" maxlength="20"
+                                       placeholder="Código de la app" autocomplete="off">
+                            </div>
+                        </div>
                         <input type="hidden" id="totalHidden" value="<%=total%>">
 
                         <button class="btn btn-primary">Confirmar Venta</button>
@@ -326,6 +347,24 @@ request.setAttribute("tituloPagina", "Panel Administrativo");
             else if (nombre === "")         error = "Ingrese el nombre del cliente junto con su DNI, o deje ambos campos vacíos.";
         }
 
+        // Referencia del pago electronico
+        var metodo = document.getElementById("metodoPago").value;
+        var ult4   = document.getElementById("txtUltimos4").value.trim();
+        var aut    = document.getElementById("txtAutorizacion").value.trim();
+        var oper   = document.getElementById("txtOperacion").value.trim();
+        if (error === "" && metodo.indexOf("TARJETA") === 0) {
+            if (!/^[0-9]{4}$/.test(ult4))         error = "Ingrese los últimos 4 dígitos de la tarjeta (del voucher).";
+            else if (!/^[A-Za-z0-9]{6}$/.test(aut)) error = "Ingrese el código de autorización de 6 caracteres (del voucher).";
+        } else if (error === "" && (metodo === "YAPE" || metodo === "PLIN")) {
+            if (!/^[A-Za-z0-9]{6,20}$/.test(oper)) error = "Ingrese el código de operación de " + (metodo === "YAPE" ? "Yape" : "Plin") + ".";
+        }
+
+        // Boleta mayor al limite: el DNI es obligatorio
+        var totalVenta = parseFloat(document.getElementById("totalHidden").value);
+        if (error === "" && tipo !== "FACTURA" && totalVenta > 700 && doc === "") {
+            error = "Para ventas mayores a S/ 700 debe identificar al cliente con su DNI.";
+        }
+
         if (error !== "") {
             e.preventDefault();
             Swal.fire({ icon: "error", title: "Sistema de Ventas", text: error, confirmButtonText: "Aceptar" });
@@ -342,6 +381,18 @@ request.setAttribute("tituloPagina", "Panel Administrativo");
     function mostrarEfectivo(metodo) {
         document.getElementById("divEfectivo").style.display =
             metodo === "EFECTIVO" ? "flex" : "none";
+
+        var esTarjeta = metodo.indexOf("TARJETA") === 0;
+        var esApp     = (metodo === "YAPE" || metodo === "PLIN");
+
+        document.getElementById("divReferencia").style.display =
+            (esTarjeta || esApp) ? "flex" : "none";
+        document.getElementById("colUltimos4").style.display =
+            esTarjeta ? "block" : "none";
+        document.getElementById("colAutorizacion").style.display =
+            esTarjeta ? "block" : "none";
+        document.getElementById("colOperacion").style.display =
+            esApp ? "block" : "none";
     }
 
     // Al salir del campo, muestra el monto con sus 2 decimales (ej. 50 -> 50.00)

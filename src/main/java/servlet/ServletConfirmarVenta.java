@@ -31,6 +31,7 @@ import java.util.ArrayList;
 import util.Auditoria;
 import util.CalculadoraVenta;
 import util.ValidadorComprobante;
+import util.ValidadorPago;
 
 import bean.BeanCarrito;
 import bean.BeanDetalleVenta;
@@ -125,6 +126,28 @@ public class ServletConfirmarVenta extends HttpServlet {
         double igv         = calculo.getIgv();
         double total       = calculo.getTotal();
 
+        // ── REFERENCIA DEL PAGO (tarjeta / Yape / Plin) ─
+        String referenciaPago;
+        try {
+            referenciaPago = ValidadorPago.referencia(metodoPago,
+                    request.getParameter("txtUltimos4"),
+                    request.getParameter("txtAutorizacion"),
+                    request.getParameter("txtOperacion"));
+        } catch (IllegalArgumentException ex) {
+            volverConError(sesion, response, ex.getMessage());
+            return;
+        }
+
+        // ── DNI OBLIGATORIO EN BOLETAS GRANDES ──────────
+        if (ValidadorComprobante.BOLETA.equals(tipoComprobante)
+                && total > CalculadoraVenta.LIMITE_BOLETA_SIN_IDENTIFICAR
+                && clienteDocumento.isEmpty()) {
+            volverConError(sesion, response, "Para ventas mayores a S/ "
+                    + (int) CalculadoraVenta.LIMITE_BOLETA_SIN_IDENTIFICAR
+                    + " debe identificar al cliente con su DNI.");
+            return;
+        }
+
         double vuelto = CalculadoraVenta.calcularVuelto(
                 metodoPago,
                 request.getParameter("montoEntrega"),
@@ -137,6 +160,7 @@ public class ServletConfirmarVenta extends HttpServlet {
         venta.setTotal(total);
         venta.setIgv(igv);
         venta.setMetodoPago(metodoPago);
+        venta.setReferenciaPago(referenciaPago);
         venta.setVuelto(vuelto);
         venta.setIdUsuario(usuario.getIdUsuario());
         venta.setTipoComprobante(tipoComprobante);
@@ -279,5 +303,13 @@ public class ServletConfirmarVenta extends HttpServlet {
             this.stockActual = stockActual;
             this.stockMinimo = stockMinimo;
         }
+    }
+
+    /** Devuelve al formulario de venta con un mensaje de error; el carrito se mantiene. */
+    private void volverConError(HttpSession sesion, HttpServletResponse response, String mensaje)
+            throws IOException {
+        sesion.setAttribute("tipo", "error");
+        sesion.setAttribute("mensaje", mensaje);
+        response.sendRedirect("ventaDetalle.jsp");
     }
 }

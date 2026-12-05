@@ -273,6 +273,12 @@ request.setAttribute("tituloPagina", "Panel Administrativo");
                                 <td>Forma de pago:</td>
                                 <td><%= metodoTexto %></td>
                             </tr>
+                            <% if (v.getReferenciaPago() != null) { %>
+                            <tr>
+                                <td>Referencia:</td>
+                                <td><%= Html.escape(v.getReferenciaPago()) %></td>
+                            </tr>
+                            <% } %>
                             <% if (esEfectivo) { %>
                             <tr>
                                 <td>Efectivo recibido:</td>

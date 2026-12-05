@@ -32,6 +32,8 @@ public class CalculadoraVenta {
 
     /** Método de pago que permite calcular vuelto. */
     public static final String PAGO_EFECTIVO = "EFECTIVO";
+    /** Desde este monto la boleta exige identificar al cliente con DNI (confirmar en SUNAT). */
+    public static final double LIMITE_BOLETA_SIN_IDENTIFICAR = 700.0;
 
     private final double opGravada;
     private final double opExonerada;

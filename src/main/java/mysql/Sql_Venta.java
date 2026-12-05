@@ -164,8 +164,9 @@ public class Sql_Venta {
             + "clienteDocumento,"
             + "clienteNombre,"
             + "clienteDireccion,"
-            + "horaVenta)"
-            + " VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)";
+            + "horaVenta,"
+            + "referenciaPago)"
+            + " VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)";
 
         int idVenta = 0;
 
@@ -185,6 +186,7 @@ public class Sql_Venta {
             ps.setString(11, v.getClienteNombre());
             ps.setString(12, v.getClienteDireccion());
             ps.setString(13, v.getHoraVenta());
+            ps.setString(14, v.getReferenciaPago());
 
             ps.executeUpdate();
 

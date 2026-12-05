@@ -49,6 +49,7 @@ public class Sql_Comprobante {
                         v.setClienteDocumento(rs.getString("clienteDocumento"));
                         v.setClienteNombre(rs.getString("clienteNombre"));
                         v.setClienteDireccion(rs.getString("clienteDireccion"));
+                        v.setReferenciaPago(rs.getString("referenciaPago"));
 
                         c = new BeanComprobante();
                         c.setVenta(v);

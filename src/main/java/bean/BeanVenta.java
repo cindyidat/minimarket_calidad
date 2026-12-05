@@ -2,6 +2,7 @@ package bean;
 
 public class BeanVenta {
 
+    private String referenciaPago;
     private int idVenta;
     private String fechaVenta;
     private String horaVenta;
@@ -115,4 +116,6 @@ public class BeanVenta {
         return "FACTURA".equals(tipoComprobante) ? "Factura" : "Boleta";
     }
 
+    public String getReferenciaPago() { return referenciaPago; }
+    public void setReferenciaPago(String referenciaPago) { this.referenciaPago = referenciaPago; }
 }
