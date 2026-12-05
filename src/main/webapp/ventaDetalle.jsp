@@ -332,6 +332,11 @@ request.setAttribute("tituloPagina", "Panel Administrativo");
         }
     });
 
+    // Solo se aceptan numeros en DNI/RUC: las letras ni se muestran
+    document.getElementById("clienteDocumento").addEventListener("input", function () {
+        this.value = this.value.replace(/\D/g, "");
+    });
+
     cambiarComprobante(document.getElementById("tipoComprobante").value);
 
     function mostrarEfectivo(metodo) {
