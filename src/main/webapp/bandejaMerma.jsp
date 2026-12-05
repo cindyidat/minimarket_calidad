@@ -53,6 +53,7 @@ request.setAttribute("tituloPagina", "Panel Administrativo");
                                 <tr>
                                     <th>ID</th>
                                     <th>ID Producto</th>
+                                    <th>Producto</th>
                                     <th>Cantidad</th>
                                     <th>Motivo</th>
                                     <th>Fecha</th>
@@ -63,6 +64,7 @@ request.setAttribute("tituloPagina", "Panel Administrativo");
                                 <tr>
                                     <td><%=m.getIdMerma()%></td>
                                     <td><%=m.getIdProducto()%></td>
+                                    <td><%=Html.escape(m.getNombreProducto())%></td>
                                     <td><%=m.getCantidad()%></td>
                                     <td><%=Html.escape(m.getMotivo())%></td>
                                     <td><%=m.getFecha()%></td>

@@ -7,6 +7,7 @@ public class BeanMerma {
     private int cantidad;
     private String motivo;
     private String fecha;
+    private String nombreProducto;
 
     public BeanMerma() {
     }
@@ -49,5 +50,13 @@ public class BeanMerma {
 
     public void setFecha(String fecha) {
         this.fecha = fecha;
+    }
+
+    public String getNombreProducto() {
+        return nombreProducto;
+    }
+
+    public void setNombreProducto(String nombreProducto) {
+        this.nombreProducto = nombreProducto;
     }
 }

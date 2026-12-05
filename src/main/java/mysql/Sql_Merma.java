@@ -19,7 +19,9 @@ public class Sql_Merma {
                 new ArrayList<BeanMerma>();
 
         String sql =
-                "SELECT * FROM merma";
+                "SELECT m.*, p.nombreProducto " +
+                "FROM merma m " +
+                "LEFT JOIN producto p ON m.idProducto = p.idProducto";
 
         try (Connection cn = con.conectar();
              PreparedStatement ps = cn.prepareStatement(sql);
@@ -44,6 +46,9 @@ public class Sql_Merma {
 
                 m.setFecha(
                         rs.getString("fecha"));
+
+                m.setNombreProducto(
+                        rs.getString("nombreProducto"));
 
                 lista.add(m);
             }

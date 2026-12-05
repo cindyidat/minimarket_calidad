@@ -1,6 +1,6 @@
 <%@ page language="java"
-contentType="text/html; charset=ISO-8859-1"
-pageEncoding="ISO-8859-1"%>
+contentType="text/html; charset=UTF-8"
+pageEncoding="UTF-8"%>
 
 <%
 request.setAttribute("paginaActiva", "mermas");
@@ -12,7 +12,7 @@ request.setAttribute("tituloPagina", "Panel Administrativo");
 <head>
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<meta charset="ISO-8859-1">
+<meta charset="UTF-8">
 
 <title>Registrar Merma</title>
 
@@ -47,9 +47,9 @@ href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.m
                     <div class="alert alert-danger d-flex align-items-center" role="alert">
                         <i class="bi bi-info-circle-fill me-2"></i>
                         <div>
-                            Esta acción registra una <strong>pérdida de inventario</strong>
-                            (producto vencido, dañado o no apto para la venta).
-                            El stock se descontará de forma permanente.
+                            Esta acciÃ³n registra una <strong>pÃ©rdida de inventario</strong>
+                            (producto vencido, daÃ±ado o no apto para la venta).
+                            El stock se descontarÃ¡ de forma permanente.
                         </div>
                     </div>
 
@@ -100,15 +100,15 @@ href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.m
                                         Selecciona un motivo...
                                     </option>
                                     <option value="Vencido">Vencido</option>
-                                    <option value="Dañado">Dañado</option>
+                                    <option value="DaÃ±ado">DaÃ±ado</option>
                                     <option value="Robo">Robo</option>
                                     <option value="Faltante sin explicacion">
-                                        Faltante sin explicación
+                                        Faltante sin explicaciÃ³n
                                     </option>
                                 </select>
                                 <small class="text-muted">
-                                    "Robo" y "Faltante sin explicación" requieren
-                                    autorización del Jefe de Inventario.
+                                    "Robo" y "Faltante sin explicaciÃ³n" requieren
+                                    autorizaciÃ³n del Jefe de Inventario.
                                 </small>
                             </div>
 
@@ -124,7 +124,7 @@ href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.m
 
                         <button type="submit"
                                 class="btn btn-danger"
-                                onclick="return confirm('¿Confirma el registro de esta merma? Esta acción no se puede deshacer.');">
+                                onclick="return confirm('Â¿Confirma el registro de esta merma? Esta acciÃ³n no se puede deshacer.');">
                             <i class="bi bi-trash-fill me-1"></i>
                             Guardar
                         </button>
