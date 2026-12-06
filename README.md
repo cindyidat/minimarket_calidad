@@ -18,7 +18,12 @@ Crea una base llamada `bd_minimarket` e importa `database/bd_minimarket.sql`.
   ```
   mysql -u root -e "CREATE DATABASE bd_minimarket CHARACTER SET utf8mb4"
   mysql -u root bd_minimarket < database/bd_minimarket.sql
+  mysql -u root bd_minimarket < database/agregar_referencia_pago.sql
   ```
+
+**Importante:** después de `bd_minimarket.sql` hay que ejecutar también `database/agregar_referencia_pago.sql`. Ese script agrega la columna `referenciaPago` (tarjeta, Yape o Plin) que usa el registro de ventas. Sin ese paso, las ventas fallan.
+
+No hace falta `database/actualizar_comprobantes.sql` en una instalación nueva, porque `bd_minimarket.sql` ya incluye esos cambios. Ese script es solo para actualizar una base anterior.
 
 ## 2. Ejecutar
 Abre la carpeta del proyecto en VS Code y elige una opción:
