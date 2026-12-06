@@ -13,9 +13,6 @@ public class Sql_Lote {
             java.util.logging.Logger.getLogger(Sql_Lote.class.getName());
 
 
-    private static final java.util.logging.Logger LOG =
-            java.util.logging.Logger.getLogger(Sql_Lote.class.getName());
-
     Conexion con = new Conexion();
 
     // LISTAR

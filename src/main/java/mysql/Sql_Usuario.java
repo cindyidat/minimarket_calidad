@@ -13,9 +13,6 @@ public class Sql_Usuario {
             java.util.logging.Logger.getLogger(Sql_Usuario.class.getName());
 
 
-    private static final java.util.logging.Logger LOG =
-            java.util.logging.Logger.getLogger(Sql_Usuario.class.getName());
-
     Conexion con = new Conexion();
 
     public BeanUsuario validarUsuario(
